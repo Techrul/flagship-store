@@ -12,7 +12,7 @@ Changes here reach Flagship within minutes. No app update needed.
 > [Flagship's README](https://github.com/Techrul/flagship#readme) for what that means.
 
 > [!NOTE]
-> The Store tab in Flagship isn't built yet. This repo is its data, set up first.
+> The **Store** tab is in Flagship's beta builds now, and arrives for everyone in the next stable release.
 
 ## Adding, editing and removing games (owner only)
 
