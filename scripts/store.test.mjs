@@ -2,14 +2,31 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { applyChange, buildStore, emptyCuration, readCuration, removeGame, validNote, validPreset, validTags } from './store.mjs';
 
-test('form fields: add verified + recommended, newest first, no duplicates', () => {
+test('form fields: new games go to the front; edits keep their place', () => {
   let c = emptyCuration();
-  [c] = applyChange(c, { id: '111', verified: 'true', recommended: 'false' });
-  [c] = applyChange(c, { id: '222', verified: 'true', recommended: 'true' });
-  const [after, summary] = applyChange(c, { id: '111', verified: 'true', recommended: 'true' });
-  assert.deepEqual(after.verified, ['111', '222']);
-  assert.deepEqual(after.recommended, ['111', '222']);
-  assert.equal(summary, 'add 111 (verified, recommended)');
+  [c] = applyChange(c, { id: '111', verified: 'yes', recommended: 'no' });
+  [c] = applyChange(c, { id: '222', verified: 'yes', recommended: 'yes' });
+  const [after, summary] = applyChange(c, { id: '111', verified: 'keep', recommended: 'yes' });
+  assert.deepEqual(after.verified, ['222', '111']); // editing 111 doesn't make it look new
+  assert.deepEqual(after.recommended, ['111', '222']); // but it's new to Recommended, so it goes first there
+  assert.equal(summary, 'edit 111 (verified, recommended)');
+});
+
+test('form fields: keep / yes / no for Verified and Recommended', () => {
+  let c = emptyCuration();
+  // A new game with everything on keep: Verified yes, Recommended no.
+  let summary;
+  [c, summary] = applyChange(c, { id: '5', verified: 'keep', recommended: 'keep' });
+  assert.equal(summary, 'add 5 (verified)');
+  [c] = applyChange(c, { id: '5', verified: 'keep', recommended: 'yes' });
+  // Editing only the tags with both on keep: still verified and recommended.
+  [c] = applyChange(c, { id: '5', verified: 'keep', recommended: 'keep', tags: 'cozy' });
+  assert.deepEqual([c.verified, c.recommended, c.info['5'].tags], [['5'], ['5'], ['cozy']]);
+  // Un-recommend without touching anything else.
+  [c] = applyChange(c, { id: '5', verified: 'keep', recommended: 'no' });
+  assert.deepEqual([c.verified, c.recommended, c.info['5'].tags], [['5'], [], ['cozy']]);
+  assert.throws(() => applyChange(c, { id: '5', verified: 'no', recommended: 'keep' }), /Verified and\/or Recommended/);
+  assert.throws(() => applyChange(c, { id: '5', verified: 'maybe' }), /Unexpected choice/);
 });
 
 test('form fields: tags, note and settings; "keep" leaves earlier choices alone', () => {
@@ -37,7 +54,7 @@ test('pasted line from Flagship replaces the tags, note and preset', () => {
   const line = JSON.stringify({ id: '7', verified: true, tags: ['rpg'], note: 'Long but worth it', preset: { profile: 'enhanced', settings: { turbo: true } } });
   let summary;
   [c, summary] = applyChange(c, { entry: line });
-  assert.equal(summary, 'add 7 (verified, preset, tags: rpg)');
+  assert.equal(summary, 'edit 7 (verified, preset, tags: rpg)');
   assert.deepEqual(c.presets['7'], { profile: 'enhanced', settings: { turbo: true } });
   assert.deepEqual(c.info['7'], { tags: ['rpg'], note: 'Long but worth it' });
 });
@@ -56,7 +73,7 @@ test('rejects anything that isn\'t a clean ID, tag, note or real setting', () =>
   }
   assert.throws(() => applyChange(c, { entry: '{oops' }), /isn't valid/);
   assert.throws(() => applyChange(c, { entry: 'null' }), /isn't valid/);
-  assert.throws(() => applyChange(c, { id: '5', verified: 'false', recommended: 'false' }), /Tick Verified/);
+  assert.throws(() => applyChange(c, { id: '5', verified: 'false', recommended: 'false' }), /Verified and\/or Recommended/);
   assert.throws(() => applyChange(c, { id: '5', verified: 'true', framerate: '60; echo' }), /Unexpected choice/);
   assert.throws(() => applyChange(c, { id: '5', verified: 'true', profile: 'my-secret-profile' }), /Profile must be/);
   assert.throws(() => validPreset({ settings: { framerate: '60' } }), /must be a number/);

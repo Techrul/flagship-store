@@ -102,6 +102,26 @@ export function readCuration(text) {
   return out;
 }
 
+/** Form choices "keep" / "yes" / "no" (or the older true/false) → true, false, or undefined to leave it as it is. */
+function yesNo(value) {
+  const v = String(value ?? '').trim().toLowerCase();
+  if (v === '' || v === 'keep') return undefined;
+  if (v === 'yes' || v === 'true') return true;
+  if (v === 'no' || v === 'false') return false;
+  throw new Error(`Unexpected choice "${v.slice(0, 20)}".`);
+}
+
+/**
+ * Puts `id` in `list` or takes it out. A game that's already in the list keeps its place (so editing it doesn't
+ * make it look new); a game joining the list goes to the front.
+ */
+function placeIn(list, id, include) {
+  const has = list.includes(id);
+  if (include && !has) return [id, ...list];
+  if (!include && has) return list.filter((x) => x !== id);
+  return [...list];
+}
+
 /** Form choices "keep" / "on" / "off" (or a number) → change to a preset setting, or undefined to leave it alone. */
 function choice(value, kind) {
   if (value === undefined || value === null || value === '' || value === 'keep') return undefined;
@@ -142,8 +162,10 @@ export function applyChange(curation, input) {
     preset = validPreset(parsed.preset);
   } else {
     id = validId(input.id);
-    verified = input.verified === 'true';
-    recommended = input.recommended === 'true';
+    // "keep" means: as it is now, or for a game that's new to the Store, Verified yes and Recommended no.
+    const isNew = !curation.verified.includes(id) && !curation.recommended.includes(id);
+    verified = yesNo(input.verified) ?? (isNew ? true : curation.verified.includes(id));
+    recommended = yesNo(input.recommended) ?? (isNew ? false : curation.recommended.includes(id));
     const oldInfo = curation.info[id] ?? {};
     tags = input.tags !== undefined && String(input.tags).trim() !== '' ? validTags(input.tags) : oldInfo.tags ?? [];
     note = input.note !== undefined && String(input.note).trim() !== '' ? validNote(input.note) : oldInfo.note ?? '';
@@ -156,19 +178,17 @@ export function applyChange(curation, input) {
     preset = validPreset({ ...(profile ? { profile } : {}), ...(Object.keys(settings).length ? { settings } : {}) });
   }
 
-  if (!verified && !recommended) throw new Error('Tick Verified and/or Recommended (use the Remove from Store form to take a game out).');
-  next.verified = next.verified.filter((x) => x !== id);
-  next.recommended = next.recommended.filter((x) => x !== id);
-  // New or changed games go to the front, so the Store shows them first.
-  if (verified) next.verified.unshift(id);
-  if (recommended) next.recommended.unshift(id);
+  if (!verified && !recommended) throw new Error('A game has to be Verified and/or Recommended (use the Remove from Store form to take it out).');
+  const wasListed = curation.verified.includes(id) || curation.recommended.includes(id);
+  next.verified = placeIn(next.verified, id, verified);
+  next.recommended = placeIn(next.recommended, id, recommended);
   if (preset) next.presets[id] = preset;
   else delete next.presets[id];
   if (tags.length || note) next.info[id] = { ...(tags.length ? { tags } : {}), ...(note ? { note } : {}) };
   else delete next.info[id];
 
   const parts = [verified && 'verified', recommended && 'recommended', preset && 'preset', tags.length && `tags: ${tags.join(' ')}`].filter(Boolean);
-  return [next, `add ${id} (${parts.join(', ')})`];
+  return [next, `${wasListed ? 'edit' : 'add'} ${id} (${parts.join(', ')})`];
 }
 
 /** The Remove from Store form: takes a game out of every list, with its preset, tags and note. */

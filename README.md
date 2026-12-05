@@ -19,8 +19,11 @@ Changes here reach Flagship within minutes. No app update needed.
 **Add or edit:** **Actions** tab → **Add to Store** → **Run workflow**, then either:
 - **paste the line** from Flagship's **Add to Store…** (it has everything: lists, tags, note, and the game's tuned settings), or
 - **fill in the fields:** project ID, **Verified** / **Recommended**, **tags**, a short **note**, and the preset
-  (**profile**, **FPS**, **interpolation**, **controller support**). Settings left on *keep* (and empty tags/note)
-  stay as they were, so adding a game that's already in the Store edits just what you change.
+  (**profile**, **FPS**, **interpolation**, **controller support**).
+
+**Editing** a game is the same form with its ID: anything left on *keep* (and empty tags/note) stays as it is, so only
+what you change changes. An edited game keeps its place; only games new to the Store (or new to Recommended) go to the
+front. For a new game, *keep* means Verified yes and Recommended no.
 
 **Remove:** **Actions** → **Remove from Store** → **Run workflow** with the project ID. Its preset, tags and note go too.
 
