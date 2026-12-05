@@ -21,6 +21,27 @@ export const SETTINGS = {
 export const PROFILES = ['enhanced', 'vanilla'];
 
 const ID = /^\d{1,12}$/;
+const TAG = /^[a-z0-9][a-z0-9-]{0,23}$/;
+export const MAX_TAGS = 8;
+export const MAX_NOTE = 200;
+
+/** "Platformer, controller" → ['platformer', 'controller']. Lowercase words and dashes only. */
+export function validTags(value) {
+  if (value === undefined || value === null || value === '') return [];
+  const list = Array.isArray(value) ? value : String(value).split(',');
+  const tags = [...new Set(list.map((t) => String(t).trim().toLowerCase().replace(/\s+/g, '-')).filter(Boolean))];
+  for (const tag of tags) if (!TAG.test(tag)) throw new Error(`"${tag.slice(0, 30)}" isn't a valid tag (letters, numbers and dashes, up to 24).`);
+  if (tags.length > MAX_TAGS) throw new Error(`At most ${MAX_TAGS} tags.`);
+  return tags;
+}
+
+/** A short plain-text note. Line breaks and control characters become spaces. */
+export function validNote(value) {
+  if (value === undefined || value === null) return '';
+  const note = String(value).replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/\s+/g, ' ').trim();
+  if (note.length > MAX_NOTE) throw new Error(`The note is ${note.length} characters; keep it under ${MAX_NOTE}.`);
+  return note;
+}
 
 export function validId(value) {
   const id = String(value ?? '').trim();
@@ -58,7 +79,7 @@ export function validPreset(preset) {
 }
 
 export function emptyCuration() {
-  return { verified: [], recommended: [], presets: {} };
+  return { verified: [], recommended: [], presets: {}, info: {} };
 }
 
 /** Reads curation.json and checks every part of it (also catches mistakes from editing it by hand). */
@@ -73,15 +94,38 @@ export function readCuration(text) {
     const clean = validPreset(preset);
     if (clean) out.presets[validId(id)] = clean;
   }
+  for (const [id, info] of Object.entries(raw.info ?? {})) {
+    const tags = validTags(info?.tags);
+    const note = validNote(info?.note);
+    if (tags.length || note) out.info[validId(id)] = { ...(tags.length ? { tags } : {}), ...(note ? { note } : {}) };
+  }
   return out;
 }
 
+/** Form choices "keep" / "on" / "off" (or a number) → change to a preset setting, or undefined to leave it alone. */
+function choice(value, kind) {
+  if (value === undefined || value === null || value === '' || value === 'keep') return undefined;
+  if (kind === 'boolean') {
+    if (value === 'on') return true;
+    if (value === 'off') return false;
+  } else if (/^\d{1,4}$/.test(String(value))) {
+    return Number(value);
+  }
+  throw new Error(`Unexpected choice "${String(value).slice(0, 20)}".`);
+}
+
 /**
- * One change from the form. Either a pasted line from Flagship (`entry`, JSON) or the separate fields.
+ * One change from the Add to Store form, either a pasted line from Flagship (`entry`, JSON, which replaces the
+ * game's tags, note and preset) or the separate fields (where "keep" / empty leaves that part as it was).
  * Returns [new curation, a short description for the commit message].
  */
 export function applyChange(curation, input) {
-  let change;
+  const next = {
+    verified: [...curation.verified], recommended: [...curation.recommended],
+    presets: { ...curation.presets }, info: { ...curation.info },
+  };
+  let id, verified, recommended, tags, note, preset;
+
   if (input.entry && input.entry.trim()) {
     let parsed;
     try {
@@ -89,36 +133,57 @@ export function applyChange(curation, input) {
     } catch {
       throw new Error("The pasted line isn't valid. Copy it again from Flagship's Add to Store.");
     }
-    change = {
-      id: parsed.id, verified: parsed.verified === true, recommended: parsed.recommended === true,
-      preset: parsed.preset, remove: parsed.remove === true,
-    };
+    if (!parsed || typeof parsed !== 'object') throw new Error("The pasted line isn't valid.");
+    id = validId(parsed.id);
+    verified = parsed.verified === true;
+    recommended = parsed.recommended === true;
+    tags = validTags(parsed.tags);
+    note = validNote(parsed.note);
+    preset = validPreset(parsed.preset);
   } else {
-    change = {
-      id: input.id, verified: input.verified === 'true', recommended: input.recommended === 'true',
-      preset: undefined, remove: input.remove === 'true',
-    };
+    id = validId(input.id);
+    verified = input.verified === 'true';
+    recommended = input.recommended === 'true';
+    const oldInfo = curation.info[id] ?? {};
+    tags = input.tags !== undefined && String(input.tags).trim() !== '' ? validTags(input.tags) : oldInfo.tags ?? [];
+    note = input.note !== undefined && String(input.note).trim() !== '' ? validNote(input.note) : oldInfo.note ?? '';
+    // Start from the game's current preset and change only what the form says.
+    const base = curation.presets[id] ?? {};
+    const settings = { ...(base.settings ?? {}) };
+    const changes = { framerate: choice(input.framerate, 'number'), interpolation: choice(input.interpolation, 'boolean'), gamepad: choice(input.controller, 'boolean') };
+    for (const [key, value] of Object.entries(changes)) if (value !== undefined) settings[key] = value;
+    const profile = input.profile && input.profile !== 'keep' ? input.profile : base.profile;
+    preset = validPreset({ ...(profile ? { profile } : {}), ...(Object.keys(settings).length ? { settings } : {}) });
   }
-  const id = validId(change.id);
-  const preset = validPreset(change.preset);
+
+  if (!verified && !recommended) throw new Error('Tick Verified and/or Recommended (use the Remove from Store form to take a game out).');
+  next.verified = next.verified.filter((x) => x !== id);
+  next.recommended = next.recommended.filter((x) => x !== id);
+  // New or changed games go to the front, so the Store shows them first.
+  if (verified) next.verified.unshift(id);
+  if (recommended) next.recommended.unshift(id);
+  if (preset) next.presets[id] = preset;
+  else delete next.presets[id];
+  if (tags.length || note) next.info[id] = { ...(tags.length ? { tags } : {}), ...(note ? { note } : {}) };
+  else delete next.info[id];
+
+  const parts = [verified && 'verified', recommended && 'recommended', preset && 'preset', tags.length && `tags: ${tags.join(' ')}`].filter(Boolean);
+  return [next, `add ${id} (${parts.join(', ')})`];
+}
+
+/** The Remove from Store form: takes a game out of every list, with its preset, tags and note. */
+export function removeGame(curation, rawId) {
+  const id = validId(rawId);
+  const known = curation.verified.includes(id) || curation.recommended.includes(id);
+  if (!known) throw new Error(`${id} isn't in the Store.`);
   const next = {
     verified: curation.verified.filter((x) => x !== id),
     recommended: curation.recommended.filter((x) => x !== id),
-    presets: { ...curation.presets },
+    presets: { ...curation.presets }, info: { ...curation.info },
   };
   delete next.presets[id];
-  if (change.remove) return [next, `remove ${id}`];
-  if (!change.verified && !change.recommended) {
-    throw new Error('Tick Verified and/or Recommended (or Remove to take a game out).');
-  }
-  // New games go to the front, so the Store shows them first.
-  if (change.verified) next.verified.unshift(id);
-  if (change.recommended) next.recommended.unshift(id);
-  // A change without a preset keeps the one the game already had.
-  if (preset) next.presets[id] = preset;
-  else if (curation.presets[id]) next.presets[id] = curation.presets[id];
-  const tags = [change.verified && 'verified', change.recommended && 'recommended', next.presets[id] && 'preset'].filter(Boolean);
-  return [next, `add ${id} (${tags.join(', ')})`];
+  delete next.info[id];
+  return [next, `remove ${id}`];
 }
 
 /** Looks one project up on Scratch. null = gone (unshared or deleted). Throws on network trouble. */
@@ -159,10 +224,13 @@ export async function buildStore(curation, previous, fetchImpl = fetch) {
       delete info.unavailable;
     }
     const preset = curation.presets[id];
+    const extra = curation.info[id] ?? {};
     games[id] = {
       ...info,
       verified: curation.verified.includes(id),
       recommended: curation.recommended.includes(id),
+      ...(extra.tags ? { tags: extra.tags } : {}),
+      ...(extra.note ? { note: extra.note } : {}), // plain text: Flagship must show it as text, never as HTML
       ...(preset ? { preset } : {}),
     };
   }
@@ -180,11 +248,14 @@ function sameStore(a, b) {
 async function main() {
   const command = process.argv[2];
   const curation = existsSync(CURATION) ? readCuration(readFileSync(CURATION, 'utf8')) : emptyCuration();
-  if (command === 'add') {
-    const [next, summary] = applyChange(curation, {
-      entry: process.env.ENTRY, id: process.env.ID, verified: process.env.VERIFIED,
-      recommended: process.env.RECOMMENDED, remove: process.env.REMOVE,
-    });
+  if (command === 'add' || command === 'remove') {
+    const [next, summary] = command === 'remove'
+      ? removeGame(curation, process.env.ID)
+      : applyChange(curation, {
+        entry: process.env.ENTRY, id: process.env.ID, verified: process.env.VERIFIED, recommended: process.env.RECOMMENDED,
+        tags: process.env.TAGS, note: process.env.NOTE, profile: process.env.PROFILE,
+        framerate: process.env.FRAMERATE, interpolation: process.env.INTERPOLATION, controller: process.env.CONTROLLER,
+      });
     writeFileSync(CURATION, JSON.stringify(next, null, 2) + '\n');
     console.log(summary);
     if (process.env.GITHUB_OUTPUT) writeFileSync(process.env.GITHUB_OUTPUT, `summary=${summary}\n`, { flag: 'a' });
@@ -199,7 +270,7 @@ async function main() {
       console.log('store.json is already up to date.');
     }
   } else {
-    console.error('Usage: node scripts/store.mjs add|build');
+    console.error('Usage: node scripts/store.mjs add|remove|build');
     process.exit(2);
   }
 }

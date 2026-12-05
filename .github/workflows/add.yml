@@ -7,11 +7,11 @@ on:
   workflow_dispatch:
     inputs:
       entry:
-        description: "Paste the line from Flagship's Add to Store… (fills in everything below, including the preset)"
+        description: "Paste the line from Flagship's Add to Store… (it has everything, so you can skip the rest)"
         required: false
         type: string
       id:
-        description: "…or just the Scratch project ID"
+        description: "…or the Scratch project ID (adding a game that's already in the Store edits it)"
         required: false
         type: string
       verified:
@@ -22,10 +22,34 @@ on:
         description: "Recommended"
         type: boolean
         default: false
-      remove:
-        description: "Remove this game from the Store instead"
-        type: boolean
-        default: false
+      tags:
+        description: "Tags, comma-separated (e.g. platformer, controller). Empty keeps the current ones"
+        required: false
+        type: string
+      note:
+        description: "Short note shown in the Store (up to 200 characters). Empty keeps the current one"
+        required: false
+        type: string
+      profile:
+        description: "Settings profile"
+        type: choice
+        options: [keep, enhanced, vanilla]
+        default: keep
+      framerate:
+        description: "FPS"
+        type: choice
+        options: [keep, "30", "60", "120"]
+        default: keep
+      interpolation:
+        description: "Interpolation (smoother motion)"
+        type: choice
+        options: [keep, "on", "off"]
+        default: keep
+      controller:
+        description: "Controller support"
+        type: choice
+        options: [keep, "on", "off"]
+        default: keep
 
 permissions:
   contents: write
@@ -55,7 +79,12 @@ jobs:
           ID: ${{ inputs.id }}
           VERIFIED: ${{ inputs.verified }}
           RECOMMENDED: ${{ inputs.recommended }}
-          REMOVE: ${{ inputs.remove }}
+          TAGS: ${{ inputs.tags }}
+          NOTE: ${{ inputs.note }}
+          PROFILE: ${{ inputs.profile }}
+          FRAMERATE: ${{ inputs.framerate }}
+          INTERPOLATION: ${{ inputs.interpolation }}
+          CONTROLLER: ${{ inputs.controller }}
         run: node scripts/store.mjs add
 
       - name: Rebuild store.json

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { applyChange, buildStore, emptyCuration, readCuration, validPreset } from './store.mjs';
+import { applyChange, buildStore, emptyCuration, readCuration, removeGame, validNote, validPreset, validTags } from './store.mjs';
 
 test('form fields: add verified + recommended, newest first, no duplicates', () => {
   let c = emptyCuration();
@@ -12,42 +12,71 @@ test('form fields: add verified + recommended, newest first, no duplicates', () 
   assert.equal(summary, 'add 111 (verified, recommended)');
 });
 
-test('pasted line from Flagship, with a preset; later changes keep the preset', () => {
-  const line = JSON.stringify({ id: '10128407', verified: true, preset: { profile: 'enhanced', settings: { framerate: 60, interpolation: true } } });
-  let [c, summary] = applyChange(emptyCuration(), { entry: line });
-  assert.equal(summary, 'add 10128407 (verified, preset)');
-  assert.deepEqual(c.presets['10128407'], { profile: 'enhanced', settings: { framerate: 60, interpolation: true } });
-  [c] = applyChange(c, { id: '10128407', verified: 'true', recommended: 'true' });
-  assert.equal(c.presets['10128407'].settings.framerate, 60);
+test('form fields: tags, note and settings; "keep" leaves earlier choices alone', () => {
+  let [c, summary] = applyChange(emptyCuration(), {
+    id: '5', verified: 'true', tags: 'Platformer, controller , platformer', note: 'Great with a\ncontroller!',
+    profile: 'enhanced', framerate: '60', interpolation: 'on', controller: 'keep',
+  });
+  assert.equal(summary, 'add 5 (verified, preset, tags: platformer controller)');
+  assert.deepEqual(c.info['5'], { tags: ['platformer', 'controller'], note: 'Great with a controller!' });
+  assert.deepEqual(c.presets['5'], { profile: 'enhanced', settings: { framerate: 60, interpolation: true } });
+
+  // Second visit: only turn controller support on and recommend it. Everything else is kept.
+  [c] = applyChange(c, { id: '5', verified: 'true', recommended: 'true', profile: 'keep', framerate: 'keep', interpolation: 'keep', controller: 'on', tags: '', note: '' });
+  assert.deepEqual(c.presets['5'], { profile: 'enhanced', settings: { framerate: 60, interpolation: true, gamepad: true } });
+  assert.deepEqual(c.info['5'].tags, ['platformer', 'controller']);
+  assert.deepEqual(c.recommended, ['5']);
+
+  // "off" is a real choice, not "keep".
+  [c] = applyChange(c, { id: '5', verified: 'true', interpolation: 'off' });
+  assert.equal(c.presets['5'].settings.interpolation, false);
 });
 
-test('remove takes a game out of every list and drops its preset', () => {
-  let [c] = applyChange(emptyCuration(), { entry: JSON.stringify({ id: '5', verified: true, recommended: true, preset: { profile: 'vanilla' } }) });
-  [c] = applyChange(c, { id: '5', remove: 'true' });
+test('pasted line from Flagship replaces the tags, note and preset', () => {
+  let [c] = applyChange(emptyCuration(), { id: '7', verified: 'true', tags: 'old', profile: 'vanilla', framerate: '30' });
+  const line = JSON.stringify({ id: '7', verified: true, tags: ['rpg'], note: 'Long but worth it', preset: { profile: 'enhanced', settings: { turbo: true } } });
+  let summary;
+  [c, summary] = applyChange(c, { entry: line });
+  assert.equal(summary, 'add 7 (verified, preset, tags: rpg)');
+  assert.deepEqual(c.presets['7'], { profile: 'enhanced', settings: { turbo: true } });
+  assert.deepEqual(c.info['7'], { tags: ['rpg'], note: 'Long but worth it' });
+});
+
+test('Remove from Store takes everything about a game out', () => {
+  let [c] = applyChange(emptyCuration(), { entry: JSON.stringify({ id: '5', verified: true, recommended: true, tags: ['x'], preset: { profile: 'vanilla' } }) });
+  [c] = removeGame(c, '5');
   assert.deepEqual(c, emptyCuration());
+  assert.throws(() => removeGame(c, '5'), /isn't in the Store/);
 });
 
-test('rejects anything that isn\'t a clean ID or a real setting', () => {
+test('rejects anything that isn\'t a clean ID, tag, note or real setting', () => {
   const c = emptyCuration();
   for (const id of ['abc', '12; rm -rf /', '', '1234567890123', '../1']) {
     assert.throws(() => applyChange(c, { id, verified: 'true' }), /isn't a Scratch project ID/);
   }
   assert.throws(() => applyChange(c, { entry: '{oops' }), /isn't valid/);
+  assert.throws(() => applyChange(c, { entry: 'null' }), /isn't valid/);
   assert.throws(() => applyChange(c, { id: '5', verified: 'false', recommended: 'false' }), /Tick Verified/);
+  assert.throws(() => applyChange(c, { id: '5', verified: 'true', framerate: '60; echo' }), /Unexpected choice/);
+  assert.throws(() => applyChange(c, { id: '5', verified: 'true', profile: 'my-secret-profile' }), /Profile must be/);
   assert.throws(() => validPreset({ settings: { framerate: '60' } }), /must be a number/);
   assert.throws(() => validPreset({ settings: { notASetting: true } }), /Unknown setting/);
-  assert.throws(() => validPreset({ profile: 'my-secret-profile' }), /Profile must be/);
   assert.throws(() => validPreset({ evil: 1 }), /Unknown preset field/);
   assert.deepEqual(validPreset({ settings: { framerate: 99999 } }), { settings: { framerate: 4096 } });
+  assert.throws(() => validTags('<script>'), /isn't a valid tag/);
+  assert.throws(() => validTags('a,b,c,d,e,f,g,h,i'), /At most 8/);
+  assert.equal(validNote('  hi\u0000there \n'), 'hi there');
+  assert.throws(() => validNote('x'.repeat(201)), /under 200/);
 });
 
 test('hand-edited curation.json is checked too', () => {
   assert.throws(() => readCuration('{"verified": ["12", "x"], "recommended": []}'), /isn't a Scratch project ID/);
   assert.deepEqual(readCuration('{"verified": ["12", "12"], "recommended": []}').verified, ['12']);
+  assert.throws(() => readCuration('{"verified": [], "recommended": [], "info": {"12": {"tags": ["Bad Tag!"]}}}'), /isn't a valid tag/);
 });
 
-test('build: looks games up, keeps last known info when Scratch is down, marks unshared games', async () => {
-  const curation = { verified: ['1', '2', '3'], recommended: ['1'], presets: { 1: { profile: 'enhanced' } } };
+test('build: looks games up, adds tags/notes, keeps last known info when Scratch is down, marks unshared games', async () => {
+  const curation = { verified: ['1', '2', '3'], recommended: ['1'], presets: { 1: { profile: 'enhanced' } }, info: { 1: { tags: ['rpg'], note: 'Nice' } } };
   const fetchMock = async (url) => {
     const id = url.split('/').pop();
     if (id === '1') return { ok: true, status: 200, json: async () => ({ title: 'Kiki', author: { username: 'Henry' }, stats: { loves: 5, favorites: 2, views: 90 } }) };
@@ -58,7 +87,8 @@ test('build: looks games up, keeps last known info when Scratch is down, marks u
   const { store, problems } = await buildStore(curation, previous, fetchMock);
   assert.deepEqual(store.games['1'], {
     title: 'Kiki', author: 'Henry', thumbnail: 'https://cdn2.scratch.mit.edu/get_image/project/1_480x360.png',
-    stats: { loves: 5, favorites: 2, views: 90 }, verified: true, recommended: true, preset: { profile: 'enhanced' },
+    stats: { loves: 5, favorites: 2, views: 90 }, verified: true, recommended: true,
+    tags: ['rpg'], note: 'Nice', preset: { profile: 'enhanced' },
   });
   assert.equal(store.games['2'].title, 'Old title');
   assert.equal(store.games['3'].unavailable, true);

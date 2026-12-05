@@ -14,29 +14,34 @@ Changes here reach Flagship within minutes. No app update needed.
 > [!NOTE]
 > The Store tab in Flagship isn't built yet. This repo is its data, set up first.
 
-## Adding a game (owner only)
+## Adding, editing and removing games (owner only)
 
-1. **Actions** tab → **Add to Store** → **Run workflow**.
-2. Paste the line from Flagship's **Add to Store…** (once that exists), *or* type the project ID and tick
-   **Verified** / **Recommended**. Tick **Remove** to take a game out.
-3. **Run workflow**. About a minute later the game is in `store.json`.
+**Add or edit:** **Actions** tab → **Add to Store** → **Run workflow**, then either:
+- **paste the line** from Flagship's **Add to Store…** (it has everything: lists, tags, note, and the game's tuned settings), or
+- **fill in the fields:** project ID, **Verified** / **Recommended**, **tags**, a short **note**, and the preset
+  (**profile**, **FPS**, **interpolation**, **controller support**). Settings left on *keep* (and empty tags/note)
+  stay as they were, so adding a game that's already in the Store edits just what you change.
 
-Only people with write access to this repo (just the owner) can see the **Run workflow** button, and the
-workflow also refuses to run for anyone else. Issues are turned off, so nobody else can add or request anything here.
+**Remove:** **Actions** → **Remove from Store** → **Run workflow** with the project ID. Its preset, tags and note go too.
+
+About a minute later `store.json` is updated. Only people with write access to this repo (just the owner) can see
+the **Run workflow** button, and the workflows also refuse to run for anyone else. Issues are turned off, so nobody
+else can add or request anything here.
 
 ## Files
 
 | File | What it is | Edited by |
 |---|---|---|
-| `curation.json` | The verified and recommended lists (newest first) and the presets | The **Add to Store** form, or by hand |
-| `store.json` | What Flagship downloads: the lists plus each game's title, author, thumbnail link and Scratch stats | Generated, don't edit |
+| `curation.json` | The verified and recommended lists (newest first), presets, tags and notes | The forms, or by hand |
+| `store.json` | What Flagship downloads: the lists plus each game's title, author, thumbnail link, Scratch stats, tags, note and preset | Generated, don't edit |
 | `scripts/store.mjs` | Checks changes and builds `store.json` | |
 
 `store.json` is rebuilt after every change and **once a day**, to refresh love/view counts and to mark games that
 were unshared on Scratch as unavailable (they stay listed until you remove them).
 
 A preset is an optional `profile` (`enhanced` or `vanilla`) plus `settings` changed just for that game, using the
-same names as Flagship's settings. Anything else is rejected, so a typo can't break the Store.
+same names as Flagship's settings. Tags are lowercase words and dashes (up to 8), notes are plain text (up to 200
+characters). Anything else is rejected, so a typo can't break the Store.
 
 ## Privacy
 
