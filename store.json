@@ -1,6 +1,32 @@
 {
   "version": 1,
-  "verified": [],
-  "recommended": [],
-  "games": {}
+  "verified": [
+    "536697778"
+  ],
+  "recommended": [
+    "536697778"
+  ],
+  "games": {
+    "536697778": {
+      "title": "Kiki's Micro Dungeon - Full Game",
+      "author": "Henry_da_Cat",
+      "thumbnail": "https://cdn2.scratch.mit.edu/get_image/project/536697778_480x360.png",
+      "stats": {
+        "loves": 3795,
+        "favorites": 3629,
+        "views": 72028
+      },
+      "verified": true,
+      "recommended": true,
+      "tags": [
+        "cozy",
+        "chill",
+        "2d",
+        "combat"
+      ],
+      "preset": {
+        "profile": "enhanced"
+      }
+    }
+  }
 }

@@ -1,6 +1,23 @@
 {
-  "verified": [],
-  "recommended": [],
-  "presets": {},
-  "info": {}
+  "verified": [
+    "536697778"
+  ],
+  "recommended": [
+    "536697778"
+  ],
+  "presets": {
+    "536697778": {
+      "profile": "enhanced"
+    }
+  },
+  "info": {
+    "536697778": {
+      "tags": [
+        "cozy",
+        "chill",
+        "2d",
+        "combat"
+      ]
+    }
+  }
 }
