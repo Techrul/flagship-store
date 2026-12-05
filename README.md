@@ -14,7 +14,7 @@ Changes here reach Flagship within minutes. No app update needed.
 > [!NOTE]
 > The **Store** tab is in Flagship's beta builds now, and arrives for everyone in the next stable release.
 
-## Adding, editing and removing games (owner only)
+## Adding, editing and removing games (owner only for now)
 
 **Add or edit:** **Actions** tab → **Add to Store** → **Run workflow**, then either:
 - **paste the line** from Flagship's **Add to Store…** (it has everything: lists, tags, note, and the game's tuned settings), or
