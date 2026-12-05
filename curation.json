@@ -1,12 +1,17 @@
 {
   "verified": [
+    "818748698",
     "536697778"
   ],
   "recommended": [
+    "818748698",
     "536697778"
   ],
   "presets": {
     "536697778": {
+      "profile": "enhanced"
+    },
+    "818748698": {
       "profile": "enhanced"
     }
   },
@@ -17,6 +22,14 @@
         "chill",
         "2d",
         "combat"
+      ]
+    },
+    "818748698": {
+      "tags": [
+        "cozy",
+        "chill",
+        "2d",
+        "beautiful"
       ]
     }
   }

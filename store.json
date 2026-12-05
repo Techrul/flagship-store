@@ -1,9 +1,11 @@
 {
   "version": 1,
   "verified": [
+    "818748698",
     "536697778"
   ],
   "recommended": [
+    "818748698",
     "536697778"
   ],
   "games": {
@@ -23,6 +25,27 @@
         "chill",
         "2d",
         "combat"
+      ],
+      "preset": {
+        "profile": "enhanced"
+      }
+    },
+    "818748698": {
+      "title": "Starship",
+      "author": "-PinPoint-",
+      "thumbnail": "https://cdn2.scratch.mit.edu/get_image/project/818748698_480x360.png",
+      "stats": {
+        "loves": 11524,
+        "favorites": 10547,
+        "views": 236904
+      },
+      "verified": true,
+      "recommended": true,
+      "tags": [
+        "cozy",
+        "chill",
+        "2d",
+        "beautiful"
       ],
       "preset": {
         "profile": "enhanced"
