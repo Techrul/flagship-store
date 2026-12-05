@@ -1,0 +1,41 @@
+# Rebuilds store.json from curation.json: after hand edits, once a day (fresh love/view counts,
+# catches games that got unshared), or on demand.
+name: Build store
+
+on:
+  push:
+    branches: [main]
+    paths: [curation.json, scripts/**]
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: store
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Check the scripts
+        run: node --test scripts/store.test.mjs
+
+      - name: Rebuild store.json
+        run: node scripts/store.mjs build
+
+      - name: Save
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add store.json
+          git diff --cached --quiet && { echo "store.json is up to date."; exit 0; }
+          git commit -m "Store: refresh game info"
+          git push
