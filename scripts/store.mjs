@@ -78,8 +78,10 @@ export function validPreset(preset) {
   return Object.keys(clean).length ? clean : undefined;
 }
 
+export const MAX_STAFF_PICKS = 20; // the current pick plus a history of past ones
+
 export function emptyCuration() {
-  return { verified: [], recommended: [], presets: {}, info: {} };
+  return { verified: [], recommended: [], presets: {}, info: {}, staffPicks: [] };
 }
 
 /** Reads curation.json and checks every part of it (also catches mistakes from editing it by hand). */
@@ -99,6 +101,16 @@ export function readCuration(text) {
     const note = validNote(info?.note);
     if (tags.length || note) out.info[validId(id)] = { ...(tags.length ? { tags } : {}), ...(note ? { note } : {}) };
   }
+  const listed = new Set([...out.verified, ...out.recommended]);
+  const seen = new Set();
+  for (const pick of Array.isArray(raw.staffPicks) ? raw.staffPicks : []) {
+    const id = validId(pick?.id);
+    if (!listed.has(id) || seen.has(id)) continue; // only games in the Store, once each
+    seen.add(id);
+    const message = validNote(pick?.message);
+    out.staffPicks.push({ id, ...(message ? { message } : {}) });
+  }
+  out.staffPicks = out.staffPicks.slice(0, MAX_STAFF_PICKS);
   return out;
 }
 
@@ -142,7 +154,7 @@ function choice(value, kind) {
 export function applyChange(curation, input) {
   const next = {
     verified: [...curation.verified], recommended: [...curation.recommended],
-    presets: { ...curation.presets }, info: { ...curation.info },
+    presets: { ...curation.presets }, info: { ...curation.info }, staffPicks: [...(curation.staffPicks ?? [])],
   };
   let id, verified, recommended, tags, note, preset;
 
@@ -200,10 +212,33 @@ export function removeGame(curation, rawId) {
     verified: curation.verified.filter((x) => x !== id),
     recommended: curation.recommended.filter((x) => x !== id),
     presets: { ...curation.presets }, info: { ...curation.info },
+    staffPicks: (curation.staffPicks ?? []).filter((p) => p.id !== id),
   };
   delete next.presets[id];
   delete next.info[id];
   return [next, `remove ${id}`];
+}
+
+/**
+ * The Staff pick form. "pick" makes the game the current staff pick (the old one moves into the history);
+ * "unpick" takes it out of the staff picks (the game stays in the Store).
+ */
+export function staffPick(curation, rawId, action, rawMessage) {
+  const id = validId(rawId);
+  if (!curation.verified.includes(id) && !curation.recommended.includes(id)) {
+    throw new Error(`${id} isn't in the Store yet. Add it with the Add to Store form first.`);
+  }
+  const picks = (curation.staffPicks ?? []).filter((p) => p.id !== id);
+  if (action === 'unpick') {
+    if (picks.length === (curation.staffPicks ?? []).length) throw new Error(`${id} isn't a staff pick.`);
+    return [{ ...curation, staffPicks: picks }, `staff pick: removed ${id}`];
+  }
+  if (action !== 'pick') throw new Error(`Unexpected choice "${String(action).slice(0, 20)}".`);
+  const message = validNote(rawMessage);
+  return [
+    { ...curation, staffPicks: [{ id, ...(message ? { message } : {}) }, ...picks].slice(0, MAX_STAFF_PICKS) },
+    `staff pick: ${id}`,
+  ];
 }
 
 /** Looks one project up on Scratch. null = gone (unshared or deleted). Throws on network trouble. */
@@ -255,7 +290,11 @@ export async function buildStore(curation, previous, fetchImpl = fetch) {
     };
   }
   return {
-    store: { version: 1, verified: curation.verified, recommended: curation.recommended, games },
+    store: {
+      version: 1, verified: curation.verified, recommended: curation.recommended,
+      staffPicks: (curation.staffPicks ?? []).filter((p) => games[p.id]), // newest first: [0] is the current pick
+      games,
+    },
     problems,
   };
 }
@@ -268,10 +307,12 @@ function sameStore(a, b) {
 async function main() {
   const command = process.argv[2];
   const curation = existsSync(CURATION) ? readCuration(readFileSync(CURATION, 'utf8')) : emptyCuration();
-  if (command === 'add' || command === 'remove') {
+  if (command === 'add' || command === 'remove' || command === 'staff') {
     const [next, summary] = command === 'remove'
       ? removeGame(curation, process.env.ID)
-      : applyChange(curation, {
+      : command === 'staff'
+        ? staffPick(curation, process.env.ID, process.env.ACTION, process.env.MESSAGE)
+        : applyChange(curation, {
         entry: process.env.ENTRY, id: process.env.ID, verified: process.env.VERIFIED, recommended: process.env.RECOMMENDED,
         tags: process.env.TAGS, note: process.env.NOTE, profile: process.env.PROFILE,
         framerate: process.env.FRAMERATE, interpolation: process.env.INTERPOLATION, controller: process.env.CONTROLLER,
@@ -290,7 +331,7 @@ async function main() {
       console.log('store.json is already up to date.');
     }
   } else {
-    console.error('Usage: node scripts/store.mjs add|remove|build');
+    console.error('Usage: node scripts/store.mjs add|remove|staff|build');
     process.exit(2);
   }
 }

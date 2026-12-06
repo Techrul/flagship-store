@@ -27,6 +27,10 @@ front. For a new game, *keep* means Verified yes and Recommended no.
 
 **Remove:** **Actions** → **Remove from Store** → **Run workflow** with the project ID. Its preset, tags and note go too.
 
+**Staff pick:** **Actions** → **Staff pick** → **Run workflow** with a project ID that's already in the Store and, if you
+like, a short message about why you picked it. It becomes the **Staff pick** at the top of the Store; earlier picks move
+to **Past staff picks**. Choose *unpick* to take a game out of the staff picks (it stays in the Store).
+
 About a minute later `store.json` is updated. Only people with write access to this repo (just the owner) can see
 the **Run workflow** button, and the workflows also refuse to run for anyone else. Issues are turned off, so nobody
 else can add or request anything here.
@@ -35,7 +39,7 @@ else can add or request anything here.
 
 | File | What it is | Edited by |
 |---|---|---|
-| `curation.json` | The verified and recommended lists (newest first), presets, tags and notes | The forms, or by hand |
+| `curation.json` | The verified and recommended lists (newest first), presets, tags, notes and staff picks | The forms, or by hand |
 | `store.json` | What Flagship downloads: the lists plus each game's title, author, thumbnail link, Scratch stats, tags, note and preset | Generated, don't edit |
 | `scripts/store.mjs` | Checks changes and builds `store.json` | |
 

@@ -111,3 +111,37 @@ test('build: looks games up, adds tags/notes, keeps last known info when Scratch
   assert.equal(store.games['3'].unavailable, true);
   assert.equal(problems.length, 2);
 });
+
+test('staff picks: newest first, one entry per game, message, unpick, survive edits, cleaned on remove', async () => {
+  const { staffPick } = await import('./store.mjs');
+  let c = emptyCuration();
+  [c] = applyChange(c, { id: '1', verified: 'yes' });
+  [c] = applyChange(c, { id: '2', verified: 'yes', recommended: 'yes' });
+  assert.throws(() => staffPick(c, '9', 'pick', ''), /isn't in the Store yet/);
+  let summary;
+  [c, summary] = staffPick(c, '1', 'pick', 'My favorite\nof the month');
+  assert.equal(summary, 'staff pick: 1');
+  [c] = staffPick(c, '2', 'pick', '');
+  [c] = staffPick(c, '1', 'pick', 'Back again!'); // re-picking moves it to the top, no duplicate
+  assert.deepEqual(c.staffPicks, [{ id: '1', message: 'Back again!' }, { id: '2' }]);
+  // Editing a game doesn't lose the picks.
+  [c] = applyChange(c, { id: '1', verified: 'keep', tags: 'cozy' });
+  assert.equal(c.staffPicks.length, 2);
+  [c] = staffPick(c, '2', 'unpick');
+  assert.deepEqual(c.staffPicks, [{ id: '1', message: 'Back again!' }]);
+  assert.throws(() => staffPick(c, '2', 'unpick'), /isn't a staff pick/);
+  assert.throws(() => staffPick(c, '1', 'pick', 'x'.repeat(201)), /under 200/);
+  assert.throws(() => staffPick(c, '1', 'delete-everything'), /Unexpected choice/);
+  // Removing the game from the Store removes its staff pick too.
+  [c] = removeGame(c, '1');
+  assert.deepEqual(c.staffPicks, []);
+});
+
+test('staff picks: hand edits are checked, and store.json carries them', async () => {
+  const c = readCuration(JSON.stringify({ verified: ['1'], recommended: [], staffPicks: [{ id: '1', message: 'hi' }, { id: '1' }, { id: '7' }] }));
+  assert.deepEqual(c.staffPicks, [{ id: '1', message: 'hi' }]); // duplicates and games not in the Store dropped
+  assert.throws(() => readCuration(JSON.stringify({ verified: [], recommended: [], staffPicks: [{ id: 'x' }] })), /isn't a Scratch project ID/);
+  const ok = async () => ({ ok: true, status: 200, json: async () => ({ title: 'One', author: { username: 'a' }, stats: {} }) });
+  const { store } = await buildStore(c, null, ok);
+  assert.deepEqual(store.staffPicks, [{ id: '1', message: 'hi' }]);
+});

@@ -1,0 +1,64 @@
+# The "Staff pick" form: Actions tab → Staff pick → Run workflow.
+# GitHub only shows the Run workflow button to people with write access to this repo (only the owner),
+# and the job double-checks that it's the owner before changing anything.
+name: Staff pick
+
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: "Scratch project ID (the game has to be in the Store already)"
+        required: true
+        type: string
+      message:
+        description: "Why you picked it (shown in the Store, up to 200 characters)"
+        required: false
+        type: string
+      action:
+        description: "pick = make it the current staff pick (the old one moves to Past staff picks) · unpick = take it out of the staff picks"
+        type: choice
+        options: [pick, unpick]
+        default: pick
+
+permissions:
+  contents: write
+
+concurrency:
+  group: store # one change at a time
+
+jobs:
+  staff:
+    if: github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Check the scripts
+        run: node --test scripts/store.test.mjs
+
+      # The form's values only ever arrive as environment variables, read by the script. They never
+      # become part of a shell command, so nothing typed into the form can run as code.
+      - name: Set the staff pick
+        id: change
+        env:
+          ID: ${{ inputs.id }}
+          MESSAGE: ${{ inputs.message }}
+          ACTION: ${{ inputs.action }}
+        run: node scripts/store.mjs staff
+
+      - name: Rebuild store.json
+        run: node scripts/store.mjs build
+
+      - name: Save
+        env:
+          SUMMARY: ${{ steps.change.outputs.summary }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add curation.json store.json
+          git diff --cached --quiet && { echo "Nothing changed."; exit 0; }
+          git commit -m "Store: $SUMMARY"
+          git push
