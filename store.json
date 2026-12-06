@@ -1,6 +1,7 @@
 {
   "version": 1,
   "verified": [
+    "399510205",
     "398511130",
     "818748698",
     "536697778"
@@ -25,6 +26,27 @@
       "tags": [
         "2d",
         "platformer"
+      ],
+      "preset": {
+        "profile": "enhanced"
+      }
+    },
+    "399510205": {
+      "title": "Super Scratch Smash",
+      "author": "The_Updator",
+      "thumbnail": "https://cdn2.scratch.mit.edu/get_image/project/399510205_480x360.png",
+      "stats": {
+        "loves": 10284,
+        "favorites": 9869,
+        "views": 123625
+      },
+      "verified": true,
+      "recommended": false,
+      "tags": [
+        "2d",
+        "fighter",
+        "local-multiplayer",
+        "combat"
       ],
       "preset": {
         "profile": "enhanced"
