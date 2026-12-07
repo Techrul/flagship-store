@@ -25,11 +25,11 @@ on:
         options: [keep, "yes", "no"]
         default: keep
       tags:
-        description: "Tags, comma-separated (e.g. platformer, controller). Empty keeps the current ones"
+        description: "Tags, comma-separated (e.g. platformer, controller). Empty keeps the current ones, - removes them"
         required: false
         type: string
       note:
-        description: "Short note shown in the Store (up to 200 characters). Empty keeps the current one"
+        description: "Short note shown in the Store (up to 200 characters). Empty keeps the current one, - removes it"
         required: false
         type: string
       profile:

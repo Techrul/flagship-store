@@ -145,3 +145,14 @@ test('staff picks: hand edits are checked, and store.json carries them', async (
   const { store } = await buildStore(c, null, ok);
   assert.deepEqual(store.staffPicks, [{ id: '1', message: 'hi' }]);
 });
+
+test('editing: empty keeps tags and note, "-" clears them', () => {
+  let c = emptyCuration();
+  [c] = applyChange(c, { id: '1', verified: 'yes', tags: 'cozy, puzzle', note: 'Nice one' });
+  [c] = applyChange(c, { id: '1', verified: 'keep', tags: '', note: '  ' });
+  assert.deepEqual(c.info['1'], { tags: ['cozy', 'puzzle'], note: 'Nice one' });
+  [c] = applyChange(c, { id: '1', verified: 'keep', tags: '-', note: '' });
+  assert.deepEqual(c.info['1'], { note: 'Nice one' });
+  [c] = applyChange(c, { id: '1', verified: 'keep', note: '-' });
+  assert.equal(c.info['1'], undefined);
+});

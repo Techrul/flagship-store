@@ -179,8 +179,10 @@ export function applyChange(curation, input) {
     verified = yesNo(input.verified) ?? (isNew ? true : curation.verified.includes(id));
     recommended = yesNo(input.recommended) ?? (isNew ? false : curation.recommended.includes(id));
     const oldInfo = curation.info[id] ?? {};
-    tags = input.tags !== undefined && String(input.tags).trim() !== '' ? validTags(input.tags) : oldInfo.tags ?? [];
-    note = input.note !== undefined && String(input.note).trim() !== '' ? validNote(input.note) : oldInfo.note ?? '';
+    // Empty keeps what's there; a single "-" clears it.
+    const field = (value) => (value === undefined ? '' : String(value).trim());
+    tags = field(input.tags) === '-' ? [] : field(input.tags) ? validTags(input.tags) : oldInfo.tags ?? [];
+    note = field(input.note) === '-' ? '' : field(input.note) ? validNote(input.note) : oldInfo.note ?? '';
     // Start from the game's current preset and change only what the form says.
     const base = curation.presets[id] ?? {};
     const settings = { ...(base.settings ?? {}) };

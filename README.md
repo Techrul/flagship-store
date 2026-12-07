@@ -22,7 +22,7 @@ Changes here reach Flagship within minutes. No app update needed.
   (**profile**, **FPS**, **interpolation**, **controller support**).
 
 **Editing** a game is the same form with its ID: anything left on *keep* (and empty tags/note) stays as it is, so only
-what you change changes. An edited game keeps its place; only games new to the Store (or new to Recommended) go to the
+what you change changes. To remove a game's tags or note, type a single `-` in that box. An edited game keeps its place; only games new to the Store (or new to Recommended) go to the
 front. For a new game, *keep* means Verified yes and Recommended no.
 
 **Remove:** **Actions** → **Remove from Store** → **Run workflow** with the project ID. Its preset, tags and note go too.
