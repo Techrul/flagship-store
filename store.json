@@ -10,6 +10,7 @@
     "536697778"
   ],
   "recommended": [
+    "555075895",
     "807078799",
     "589378166",
     "818748698",
@@ -85,10 +86,10 @@
       "stats": {
         "loves": 16639,
         "favorites": 14725,
-        "views": 387903
+        "views": 387905
       },
       "verified": true,
-      "recommended": false,
+      "recommended": true,
       "tags": [
         "2d",
         "cozy",
