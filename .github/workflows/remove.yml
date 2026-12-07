@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       id:
-        description: "Scratch project ID to take out of the Store (its preset, tags and note go too)"
+        description: "Scratch project ID or link to take out of the Store (its preset, tags and note go too)"
         required: true
         type: string
 

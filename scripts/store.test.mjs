@@ -156,3 +156,32 @@ test('editing: empty keeps tags and note, "-" clears them', () => {
   [c] = applyChange(c, { id: '1', verified: 'keep', note: '-' });
   assert.equal(c.info['1'], undefined);
 });
+
+test('forms take a Scratch or TurboWarp link instead of the ID', async () => {
+  const { formId, staffPick } = await import('./store.mjs');
+  assert.equal(formId('https://scratch.mit.edu/projects/818748698/'), '818748698');
+  assert.equal(formId('scratch.mit.edu/projects/818748698/fullscreen'), '818748698');
+  assert.equal(formId('https://turbowarp.org/818748698?fps=60'), '818748698');
+  assert.equal(formId(' 818748698 '), '818748698');
+  assert.throws(() => formId('https://evil.example/projects/818748698'), /isn't a Scratch project ID/);
+  assert.throws(() => formId('https://scratch.mit.edu/users/someone'), /isn't a Scratch project ID/);
+  let c = emptyCuration();
+  [c] = applyChange(c, { id: 'https://scratch.mit.edu/projects/5/', verified: 'yes' });
+  assert.deepEqual(c.verified, ['5']);
+  [c] = staffPick(c, 'https://scratch.mit.edu/projects/5', 'pick', 'So good', 'Techrul');
+  assert.deepEqual(c.staffPicks, [{ id: '5', message: 'So good', signed: 'Techrul' }]);
+  [c] = removeGame(c, 'scratch.mit.edu/projects/5');
+  assert.deepEqual(c.verified, []);
+});
+
+test('staff picks can be signed; the signature is checked', async () => {
+  const { staffPick } = await import('./store.mjs');
+  let c = emptyCuration();
+  [c] = applyChange(c, { id: '1', verified: 'yes' });
+  [c] = staffPick(c, '1', 'pick', 'Glaze', '');
+  assert.deepEqual(c.staffPicks, [{ id: '1', message: 'Glaze' }]);
+  assert.throws(() => staffPick(c, '1', 'pick', 'x', 'a'.repeat(41)), /under 40/);
+  assert.throws(() => staffPick(c, '1', 'pick', 'x', 'evil\u202Ename'), /aren't allowed/);
+  const back = readCuration(JSON.stringify({ verified: ['1'], recommended: [], staffPicks: [{ id: '1', message: 'hi', signed: 'Techrul' }] }));
+  assert.deepEqual(back.staffPicks, [{ id: '1', message: 'hi', signed: 'Techrul' }]);
+});

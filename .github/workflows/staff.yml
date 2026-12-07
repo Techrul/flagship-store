@@ -7,13 +7,18 @@ on:
   workflow_dispatch:
     inputs:
       id:
-        description: "Scratch project ID (the game has to be in the Store already)"
+        description: "Scratch project ID or link (the game has to be in the Store already)"
         required: true
         type: string
       message:
         description: "Why you picked it (shown in the Store, up to 200 characters)"
         required: false
         type: string
+      signed:
+        description: "Signed (shown after your message, like — Techrul). Leave empty for no name"
+        required: false
+        type: string
+        default: Techrul
       action:
         description: "pick = make it the current staff pick (the old one moves to Past staff picks) · unpick = take it out of the staff picks"
         type: choice
@@ -46,6 +51,7 @@ jobs:
         env:
           ID: ${{ inputs.id }}
           MESSAGE: ${{ inputs.message }}
+          SIGNED: ${{ inputs.signed }}
           ACTION: ${{ inputs.action }}
         run: node scripts/store.mjs staff
 

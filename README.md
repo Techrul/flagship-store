@@ -21,6 +21,9 @@ Changes here reach Flagship within minutes. No app update needed.
 - **fill in the fields:** project ID, **Verified** / **Recommended**, **tags**, a short **note**, and the preset
   (**profile**, **FPS**, **interpolation**, **controller support**).
 
+Every form takes the project ID **or the link** straight from your browser (scratch.mit.edu/projects/… or
+turbowarp.org/…).
+
 **Editing** a game is the same form with its ID: anything left on *keep* (and empty tags/note) stays as it is, so only
 what you change changes. To remove a game's tags or note, type a single `-` in that box. An edited game keeps its place; only games new to the Store (or new to Recommended) go to the
 front. For a new game, *keep* means Verified yes and Recommended no.
@@ -28,7 +31,8 @@ front. For a new game, *keep* means Verified yes and Recommended no.
 **Remove:** **Actions** → **Remove from Store** → **Run workflow** with the project ID. Its preset, tags and note go too.
 
 **Staff pick:** **Actions** → **Staff pick** → **Run workflow** with a project ID that's already in the Store and, if you
-like, a short message about why you picked it. It becomes the **Staff pick** at the top of the Store; earlier picks move
+like, a short message about why you picked it. It's shown as a quote, signed with the name in **Signed**
+(“So good, the art alone is worth it” — Techrul); clear that box for no name. It becomes the **Staff pick** at the top of the Store; earlier picks move
 to **Past staff picks**. Choose *unpick* to take a game out of the staff picks (it stays in the Store).
 
 About a minute later `store.json` is updated. Only people with write access to this repo (just the owner) can see

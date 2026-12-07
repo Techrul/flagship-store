@@ -49,6 +49,26 @@ export function validId(value) {
   return id;
 }
 
+/**
+ * What the forms accept for a game: its ID, or a link to it copied from the browser
+ * (scratch.mit.edu/projects/123…, turbowarp.org/123…). Hand-edited files still need plain IDs.
+ */
+export function formId(value) {
+  const raw = String(value ?? '').trim();
+  const link = /^(?:https?:\/\/)?(?:www\.)?(?:scratch\.mit\.edu\/projects\/|turbowarp\.org\/)(\d{1,12})(?:[/?#].*)?$/i.exec(raw);
+  return validId(link ? link[1] : raw);
+}
+
+export const MAX_SIGNED = 40;
+
+/** The name a staff pick is signed with (e.g. "Techrul"). Short, one line. */
+export function validSigned(value) {
+  const signed = String(value ?? '').trim();
+  if (/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/.test(signed)) throw new Error('The signature has characters that aren\'t allowed.');
+  if (signed.length > MAX_SIGNED) throw new Error(`Keep the signature under ${MAX_SIGNED} characters.`);
+  return signed;
+}
+
 /** Checks a preset and returns a clean copy. Throws with a readable message on anything unexpected. */
 export function validPreset(preset) {
   if (preset === undefined || preset === null) return undefined;
@@ -108,7 +128,8 @@ export function readCuration(text) {
     if (!listed.has(id) || seen.has(id)) continue; // only games in the Store, once each
     seen.add(id);
     const message = validNote(pick?.message);
-    out.staffPicks.push({ id, ...(message ? { message } : {}) });
+    const signed = validSigned(pick?.signed);
+    out.staffPicks.push({ id, ...(message ? { message } : {}), ...(signed ? { signed } : {}) });
   }
   out.staffPicks = out.staffPicks.slice(0, MAX_STAFF_PICKS);
   return out;
@@ -173,7 +194,7 @@ export function applyChange(curation, input) {
     note = validNote(parsed.note);
     preset = validPreset(parsed.preset);
   } else {
-    id = validId(input.id);
+    id = formId(input.id);
     // "keep" means: as it is now, or for a game that's new to the Store, Verified yes and Recommended no.
     const isNew = !curation.verified.includes(id) && !curation.recommended.includes(id);
     verified = yesNo(input.verified) ?? (isNew ? true : curation.verified.includes(id));
@@ -207,7 +228,7 @@ export function applyChange(curation, input) {
 
 /** The Remove from Store form: takes a game out of every list, with its preset, tags and note. */
 export function removeGame(curation, rawId) {
-  const id = validId(rawId);
+  const id = formId(rawId);
   const known = curation.verified.includes(id) || curation.recommended.includes(id);
   if (!known) throw new Error(`${id} isn't in the Store.`);
   const next = {
@@ -225,8 +246,8 @@ export function removeGame(curation, rawId) {
  * The Staff pick form. "pick" makes the game the current staff pick (the old one moves into the history);
  * "unpick" takes it out of the staff picks (the game stays in the Store).
  */
-export function staffPick(curation, rawId, action, rawMessage) {
-  const id = validId(rawId);
+export function staffPick(curation, rawId, action, rawMessage, rawSigned) {
+  const id = formId(rawId);
   if (!curation.verified.includes(id) && !curation.recommended.includes(id)) {
     throw new Error(`${id} isn't in the Store yet. Add it with the Add to Store form first.`);
   }
@@ -237,8 +258,9 @@ export function staffPick(curation, rawId, action, rawMessage) {
   }
   if (action !== 'pick') throw new Error(`Unexpected choice "${String(action).slice(0, 20)}".`);
   const message = validNote(rawMessage);
+  const signed = validSigned(rawSigned);
   return [
-    { ...curation, staffPicks: [{ id, ...(message ? { message } : {}) }, ...picks].slice(0, MAX_STAFF_PICKS) },
+    { ...curation, staffPicks: [{ id, ...(message ? { message } : {}), ...(signed ? { signed } : {}) }, ...picks].slice(0, MAX_STAFF_PICKS) },
     `staff pick: ${id}`,
   ];
 }
@@ -313,7 +335,7 @@ async function main() {
     const [next, summary] = command === 'remove'
       ? removeGame(curation, process.env.ID)
       : command === 'staff'
-        ? staffPick(curation, process.env.ID, process.env.ACTION, process.env.MESSAGE)
+        ? staffPick(curation, process.env.ID, process.env.ACTION, process.env.MESSAGE, process.env.SIGNED)
         : applyChange(curation, {
         entry: process.env.ENTRY, id: process.env.ID, verified: process.env.VERIFIED, recommended: process.env.RECOMMENDED,
         tags: process.env.TAGS, note: process.env.NOTE, profile: process.env.PROFILE,
