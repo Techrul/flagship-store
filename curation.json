@@ -1,11 +1,13 @@
 {
   "verified": [
+    "589378166",
     "399510205",
     "398511130",
     "818748698",
     "536697778"
   ],
   "recommended": [
+    "589378166",
     "818748698",
     "536697778"
   ],
@@ -17,6 +19,9 @@
       "profile": "enhanced"
     },
     "536697778": {
+      "profile": "enhanced"
+    },
+    "589378166": {
       "profile": "enhanced"
     },
     "818748698": {
@@ -45,6 +50,15 @@
         "2d",
         "combat"
       ]
+    },
+    "589378166": {
+      "tags": [
+        "2d",
+        "fighter",
+        "local-multiplayer",
+        "combat"
+      ],
+      "note": "This one takes a while to load and has an asset loading bit built in the game at the start which you can finish quickly via turbo mode. This one can also get quite laggy."
     },
     "818748698": {
       "tags": [

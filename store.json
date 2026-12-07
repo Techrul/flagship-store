@@ -1,12 +1,14 @@
 {
   "version": 1,
   "verified": [
+    "589378166",
     "399510205",
     "398511130",
     "818748698",
     "536697778"
   ],
   "recommended": [
+    "589378166",
     "818748698",
     "536697778"
   ],
@@ -19,7 +21,7 @@
       "stats": {
         "loves": 10039,
         "favorites": 9245,
-        "views": 89239
+        "views": 89249
       },
       "verified": true,
       "recommended": false,
@@ -36,9 +38,9 @@
       "author": "The_Updator",
       "thumbnail": "https://cdn2.scratch.mit.edu/get_image/project/399510205_480x360.png",
       "stats": {
-        "loves": 10284,
-        "favorites": 9869,
-        "views": 123627
+        "loves": 10287,
+        "favorites": 9872,
+        "views": 123635
       },
       "verified": true,
       "recommended": false,
@@ -59,7 +61,7 @@
       "stats": {
         "loves": 3796,
         "favorites": 3630,
-        "views": 72033
+        "views": 72035
       },
       "verified": true,
       "recommended": true,
@@ -73,14 +75,36 @@
         "profile": "enhanced"
       }
     },
+    "589378166": {
+      "title": "Codebreakers 1.5.1 - SSS2",
+      "author": "ArcanisHD",
+      "thumbnail": "https://cdn2.scratch.mit.edu/get_image/project/589378166_480x360.png",
+      "stats": {
+        "loves": 828,
+        "favorites": 829,
+        "views": 5614
+      },
+      "verified": true,
+      "recommended": true,
+      "tags": [
+        "2d",
+        "fighter",
+        "local-multiplayer",
+        "combat"
+      ],
+      "note": "This one takes a while to load and has an asset loading bit built in the game at the start which you can finish quickly via turbo mode. This one can also get quite laggy.",
+      "preset": {
+        "profile": "enhanced"
+      }
+    },
     "818748698": {
       "title": "Starship",
       "author": "-PinPoint-",
       "thumbnail": "https://cdn2.scratch.mit.edu/get_image/project/818748698_480x360.png",
       "stats": {
-        "loves": 11524,
-        "favorites": 10547,
-        "views": 236920
+        "loves": 11525,
+        "favorites": 10548,
+        "views": 236949
       },
       "verified": true,
       "recommended": true,
