@@ -1,5 +1,6 @@
 {
   "verified": [
+    "807078799",
     "555075895",
     "589378166",
     "399510205",
@@ -8,6 +9,7 @@
     "536697778"
   ],
   "recommended": [
+    "807078799",
     "589378166",
     "818748698",
     "536697778"
@@ -26,6 +28,9 @@
       "profile": "enhanced"
     },
     "589378166": {
+      "profile": "enhanced"
+    },
+    "807078799": {
       "profile": "enhanced"
     },
     "818748698": {
@@ -72,6 +77,15 @@
         "combat"
       ],
       "note": "This one takes a while to load and has an asset loading bit built in the game at the start which you can finish quickly via turbo mode. This one can also get quite laggy."
+    },
+    "807078799": {
+      "tags": [
+        "2d",
+        "cozy",
+        "chill",
+        "beautiful"
+      ],
+      "note": "Save codes are a little goofy in this one. You need to put your username and then get the save code. From my limited testing it still works fine with a custom username and offline."
     },
     "818748698": {
       "tags": [

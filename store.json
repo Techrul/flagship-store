@@ -1,6 +1,7 @@
 {
   "version": 1,
   "verified": [
+    "807078799",
     "555075895",
     "589378166",
     "399510205",
@@ -9,6 +10,7 @@
     "536697778"
   ],
   "recommended": [
+    "807078799",
     "589378166",
     "818748698",
     "536697778"
@@ -120,6 +122,28 @@
         "profile": "enhanced"
       }
     },
+    "807078799": {
+      "title": "Ice Mage",
+      "author": "-PinPoint-",
+      "thumbnail": "https://cdn2.scratch.mit.edu/get_image/project/807078799_480x360.png",
+      "stats": {
+        "loves": 8171,
+        "favorites": 7414,
+        "views": 83616
+      },
+      "verified": true,
+      "recommended": true,
+      "tags": [
+        "2d",
+        "cozy",
+        "chill",
+        "beautiful"
+      ],
+      "note": "Save codes are a little goofy in this one. You need to put your username and then get the save code. From my limited testing it still works fine with a custom username and offline.",
+      "preset": {
+        "profile": "enhanced"
+      }
+    },
     "818748698": {
       "title": "Starship",
       "author": "-PinPoint-",
@@ -127,7 +151,7 @@
       "stats": {
         "loves": 11525,
         "favorites": 10548,
-        "views": 236949
+        "views": 236950
       },
       "verified": true,
       "recommended": true,
