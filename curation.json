@@ -97,5 +97,11 @@
       ]
     }
   },
-  "staffPicks": []
+  "staffPicks": [
+    {
+      "id": "555075895",
+      "message": "Super satisfying for my ADHD, looks beautiful and has dark mode!",
+      "signed": "Techrul"
+    }
+  ]
 }
