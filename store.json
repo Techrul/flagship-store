@@ -52,7 +52,7 @@
       "stats": {
         "loves": 10287,
         "favorites": 9872,
-        "views": 123647
+        "views": 123648
       },
       "verified": true,
       "recommended": false,
@@ -143,10 +143,7 @@
       "verified": true,
       "recommended": true,
       "tags": [
-        "2d",
-        "chill",
-        "cozy",
-        "satisifying"
+        "beautiful"
       ],
       "preset": {
         "profile": "enhanced"
