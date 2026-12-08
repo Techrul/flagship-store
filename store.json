@@ -1,6 +1,7 @@
 {
   "version": 1,
   "verified": [
+    "139025103",
     "813132302",
     "318927435",
     "726193930",
@@ -13,6 +14,7 @@
     "536697778"
   ],
   "recommended": [
+    "139025103",
     "318927435",
     "726193930",
     "555075895",
@@ -29,6 +31,29 @@
     }
   ],
   "games": {
+    "139025103": {
+      "title": "Arena (v3.2)",
+      "author": "theChAOTiC",
+      "thumbnail": "https://cdn2.scratch.mit.edu/get_image/project/139025103_480x360.png",
+      "stats": {
+        "loves": 67947,
+        "favorites": 64296,
+        "views": 5103932
+      },
+      "verified": true,
+      "recommended": true,
+      "tags": [
+        "2d",
+        "combat",
+        "local-multiplayer"
+      ],
+      "preset": {
+        "profile": "enhanced",
+        "settings": {
+          "removeMiscLimits": false
+        }
+      }
+    },
     "318927435": {
       "title": "Super Scratch Bros Beta 4.0",
       "author": "Hobson-TV",
@@ -36,7 +61,7 @@
       "stats": {
         "loves": 53241,
         "favorites": 50403,
-        "views": 3417836
+        "views": 3417862
       },
       "verified": true,
       "recommended": true,
@@ -79,7 +104,7 @@
       "stats": {
         "loves": 10287,
         "favorites": 9872,
-        "views": 123651
+        "views": 123652
       },
       "verified": true,
       "recommended": false,
@@ -100,7 +125,7 @@
       "stats": {
         "loves": 3796,
         "favorites": 3630,
-        "views": 72051
+        "views": 72052
       },
       "verified": true,
       "recommended": true,
@@ -120,8 +145,8 @@
       "thumbnail": "https://cdn2.scratch.mit.edu/get_image/project/555075895_480x360.png",
       "stats": {
         "loves": 16642,
-        "favorites": 14729,
-        "views": 388158
+        "favorites": 14728,
+        "views": 388161
       },
       "verified": true,
       "recommended": true,
@@ -183,7 +208,7 @@
       "stats": {
         "loves": 8173,
         "favorites": 7416,
-        "views": 83654
+        "views": 83655
       },
       "verified": true,
       "recommended": true,
@@ -205,7 +230,7 @@
       "stats": {
         "loves": 7502,
         "favorites": 7096,
-        "views": 136816
+        "views": 136820
       },
       "verified": true,
       "recommended": false,
@@ -226,7 +251,7 @@
       "stats": {
         "loves": 11527,
         "favorites": 10550,
-        "views": 237049
+        "views": 237052
       },
       "verified": true,
       "recommended": true,
