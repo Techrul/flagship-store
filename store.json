@@ -1,6 +1,7 @@
 {
   "version": 1,
   "verified": [
+    "813132302",
     "318927435",
     "726193930",
     "807078799",
@@ -35,7 +36,7 @@
       "stats": {
         "loves": 53241,
         "favorites": 50403,
-        "views": 3417755
+        "views": 3417759
       },
       "verified": true,
       "recommended": true,
@@ -78,7 +79,7 @@
       "stats": {
         "loves": 10287,
         "favorites": 9872,
-        "views": 123648
+        "views": 123649
       },
       "verified": true,
       "recommended": false,
@@ -195,6 +196,27 @@
       "note": "Save codes are a little goofy in this one. You need to put your username and then get the save code. From my limited testing it still works fine with a custom username and offline.",
       "preset": {
         "profile": "enhanced"
+      }
+    },
+    "813132302": {
+      "title": "Crossy Road • 3D",
+      "author": "JloAu",
+      "thumbnail": "https://cdn2.scratch.mit.edu/get_image/project/813132302_480x360.png",
+      "stats": {
+        "loves": 7501,
+        "favorites": 7095,
+        "views": 136792
+      },
+      "verified": true,
+      "recommended": false,
+      "tags": [
+        "chill"
+      ],
+      "preset": {
+        "profile": "enhanced",
+        "settings": {
+          "framerate": 60
+        }
       }
     },
     "818748698": {

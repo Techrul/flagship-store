@@ -1,5 +1,6 @@
 {
   "verified": [
+    "813132302",
     "318927435",
     "726193930",
     "807078799",
@@ -46,6 +47,12 @@
     },
     "807078799": {
       "profile": "enhanced"
+    },
+    "813132302": {
+      "profile": "enhanced",
+      "settings": {
+        "framerate": 60
+      }
     },
     "818748698": {
       "profile": "enhanced"
@@ -113,6 +120,11 @@
         "beautiful"
       ],
       "note": "Save codes are a little goofy in this one. You need to put your username and then get the save code. From my limited testing it still works fine with a custom username and offline."
+    },
+    "813132302": {
+      "tags": [
+        "chill"
+      ]
     },
     "818748698": {
       "tags": [
