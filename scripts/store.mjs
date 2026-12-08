@@ -121,6 +121,8 @@ export function readCuration(text) {
     const note = validNote(info?.note);
     if (tags.length || note) out.info[validId(id)] = { ...(tags.length ? { tags } : {}), ...(note ? { note } : {}) };
   }
+  // Every game in the Store is in `verified` (the all-games list); add any that were only listed as recommended.
+  for (const id of out.recommended) if (!out.verified.includes(id)) out.verified.push(id);
   const listed = new Set([...out.verified, ...out.recommended]);
   const seen = new Set();
   for (const pick of Array.isArray(raw.staffPicks) ? raw.staffPicks : []) {
@@ -188,16 +190,17 @@ export function applyChange(curation, input) {
     }
     if (!parsed || typeof parsed !== 'object') throw new Error("The pasted line isn't valid.");
     id = validId(parsed.id);
-    verified = parsed.verified === true;
+    verified = true; // every game in the Store is in this list (older Flagship lines may say false; ignored)
     recommended = parsed.recommended === true;
     tags = validTags(parsed.tags);
     note = validNote(parsed.note);
     preset = validPreset(parsed.preset);
   } else {
     id = formId(input.id);
-    // "keep" means: as it is now, or for a game that's new to the Store, Verified yes and Recommended no.
+    // `verified` is the list of every game in the Store (the name stays so store.json keeps its format).
+    // "keep" for Recommended means: as it is now, or no for a game that's new to the Store.
     const isNew = !curation.verified.includes(id) && !curation.recommended.includes(id);
-    verified = yesNo(input.verified) ?? (isNew ? true : curation.verified.includes(id));
+    verified = true;
     recommended = yesNo(input.recommended) ?? (isNew ? false : curation.recommended.includes(id));
     const oldInfo = curation.info[id] ?? {};
     // Empty keeps what's there; a single "-" clears it.
@@ -213,7 +216,6 @@ export function applyChange(curation, input) {
     preset = validPreset({ ...(profile ? { profile } : {}), ...(Object.keys(settings).length ? { settings } : {}) });
   }
 
-  if (!verified && !recommended) throw new Error('A game has to be Verified and/or Recommended (use the Remove from Store form to take it out).');
   const wasListed = curation.verified.includes(id) || curation.recommended.includes(id);
   next.verified = placeIn(next.verified, id, verified);
   next.recommended = placeIn(next.recommended, id, recommended);
@@ -222,8 +224,8 @@ export function applyChange(curation, input) {
   if (tags.length || note) next.info[id] = { ...(tags.length ? { tags } : {}), ...(note ? { note } : {}) };
   else delete next.info[id];
 
-  const parts = [verified && 'verified', recommended && 'recommended', preset && 'preset', tags.length && `tags: ${tags.join(' ')}`].filter(Boolean);
-  return [next, `${wasListed ? 'edit' : 'add'} ${id} (${parts.join(', ')})`];
+  const parts = [recommended && 'recommended', preset && 'preset', tags.length && `tags: ${tags.join(' ')}`].filter(Boolean);
+  return [next, `${wasListed ? 'edit' : 'add'} ${id}${parts.length ? ` (${parts.join(', ')})` : ''}`];
 }
 
 /** The Remove from Store form: takes a game out of every list, with its preset, tags and note. */
@@ -337,7 +339,7 @@ async function main() {
       : command === 'staff'
         ? staffPick(curation, process.env.ID, process.env.ACTION, process.env.MESSAGE, process.env.SIGNED)
         : applyChange(curation, {
-        entry: process.env.ENTRY, id: process.env.ID, verified: process.env.VERIFIED, recommended: process.env.RECOMMENDED,
+        entry: process.env.ENTRY, id: process.env.ID, recommended: process.env.RECOMMENDED,
         tags: process.env.TAGS, note: process.env.NOTE, profile: process.env.PROFILE,
         framerate: process.env.FRAMERATE, interpolation: process.env.INTERPOLATION, controller: process.env.CONTROLLER,
       });

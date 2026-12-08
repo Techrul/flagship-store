@@ -9,15 +9,15 @@ test('form fields: new games go to the front; edits keep their place', () => {
   const [after, summary] = applyChange(c, { id: '111', verified: 'keep', recommended: 'yes' });
   assert.deepEqual(after.verified, ['222', '111']); // editing 111 doesn't make it look new
   assert.deepEqual(after.recommended, ['111', '222']); // but it's new to Recommended, so it goes first there
-  assert.equal(summary, 'edit 111 (verified, recommended)');
+  assert.equal(summary, 'edit 111 (recommended)');
 });
 
-test('form fields: keep / yes / no for Verified and Recommended', () => {
+test('form fields: every game is in the all-games list; keep / yes / no for Recommended', () => {
   let c = emptyCuration();
-  // A new game with everything on keep: Verified yes, Recommended no.
+  // A new game with everything on keep: in the Store, not Recommended.
   let summary;
   [c, summary] = applyChange(c, { id: '5', verified: 'keep', recommended: 'keep' });
-  assert.equal(summary, 'add 5 (verified)');
+  assert.equal(summary, 'add 5');
   [c] = applyChange(c, { id: '5', verified: 'keep', recommended: 'yes' });
   // Editing only the tags with both on keep: still verified and recommended.
   [c] = applyChange(c, { id: '5', verified: 'keep', recommended: 'keep', tags: 'cozy' });
@@ -25,8 +25,10 @@ test('form fields: keep / yes / no for Verified and Recommended', () => {
   // Un-recommend without touching anything else.
   [c] = applyChange(c, { id: '5', verified: 'keep', recommended: 'no' });
   assert.deepEqual([c.verified, c.recommended, c.info['5'].tags], [['5'], [], ['cozy']]);
-  assert.throws(() => applyChange(c, { id: '5', verified: 'no', recommended: 'keep' }), /Verified and\/or Recommended/);
-  assert.throws(() => applyChange(c, { id: '5', verified: 'maybe' }), /Unexpected choice/);
+  // The old Verified choice is gone: an old "no" from a stale form doesn't take a game out of the Store.
+  [c] = applyChange(c, { id: '5', verified: 'no', recommended: 'keep' });
+  assert.deepEqual(c.verified, ['5']);
+  assert.throws(() => applyChange(c, { id: '5', recommended: 'maybe' }), /Unexpected choice/);
 });
 
 test('form fields: tags, note and settings; "keep" leaves earlier choices alone', () => {
@@ -34,7 +36,7 @@ test('form fields: tags, note and settings; "keep" leaves earlier choices alone'
     id: '5', verified: 'true', tags: 'Platformer, controller , platformer', note: 'Great with a\ncontroller!',
     profile: 'enhanced', framerate: '60', interpolation: 'on', controller: 'keep',
   });
-  assert.equal(summary, 'add 5 (verified, preset, tags: platformer controller)');
+  assert.equal(summary, 'add 5 (preset, tags: platformer controller)');
   assert.deepEqual(c.info['5'], { tags: ['platformer', 'controller'], note: 'Great with a controller!' });
   assert.deepEqual(c.presets['5'], { profile: 'enhanced', settings: { framerate: 60, interpolation: true } });
 
@@ -54,7 +56,7 @@ test('pasted line from Flagship replaces the tags, note and preset', () => {
   const line = JSON.stringify({ id: '7', verified: true, tags: ['rpg'], note: 'Long but worth it', preset: { profile: 'enhanced', settings: { turbo: true } } });
   let summary;
   [c, summary] = applyChange(c, { entry: line });
-  assert.equal(summary, 'edit 7 (verified, preset, tags: rpg)');
+  assert.equal(summary, 'edit 7 (preset, tags: rpg)');
   assert.deepEqual(c.presets['7'], { profile: 'enhanced', settings: { turbo: true } });
   assert.deepEqual(c.info['7'], { tags: ['rpg'], note: 'Long but worth it' });
 });
@@ -73,7 +75,6 @@ test('rejects anything that isn\'t a clean ID, tag, note or real setting', () =>
   }
   assert.throws(() => applyChange(c, { entry: '{oops' }), /isn't valid/);
   assert.throws(() => applyChange(c, { entry: 'null' }), /isn't valid/);
-  assert.throws(() => applyChange(c, { id: '5', verified: 'false', recommended: 'false' }), /Verified and\/or Recommended/);
   assert.throws(() => applyChange(c, { id: '5', verified: 'true', framerate: '60; echo' }), /Unexpected choice/);
   assert.throws(() => applyChange(c, { id: '5', verified: 'true', profile: 'my-secret-profile' }), /Profile must be/);
   assert.throws(() => validPreset({ settings: { framerate: '60' } }), /must be a number/);
@@ -184,4 +185,9 @@ test('staff picks can be signed; the signature is checked', async () => {
   assert.throws(() => staffPick(c, '1', 'pick', 'x', 'evil\u202Ename'), /aren't allowed/);
   const back = readCuration(JSON.stringify({ verified: ['1'], recommended: [], staffPicks: [{ id: '1', message: 'hi', signed: 'Techrul' }] }));
   assert.deepEqual(back.staffPicks, [{ id: '1', message: 'hi', signed: 'Techrul' }]);
+});
+
+test('a hand-edited game listed only as recommended is still in the Store', () => {
+  const c = readCuration(JSON.stringify({ verified: ['1'], recommended: ['2'] }));
+  assert.deepEqual(c.verified, ['1', '2']);
 });

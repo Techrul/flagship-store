@@ -14,11 +14,6 @@ on:
         description: "…or the Scratch project ID or link (a game that's already in the Store gets edited: only what you change below changes)"
         required: false
         type: string
-      verified:
-        description: "Verified (tested, works well). keep = as it is now (new games: yes)"
-        type: choice
-        options: [keep, "yes", "no"]
-        default: keep
       recommended:
         description: "Recommended. keep = as it is now (new games: no)"
         type: choice
@@ -79,7 +74,6 @@ jobs:
         env:
           ENTRY: ${{ inputs.entry }}
           ID: ${{ inputs.id }}
-          VERIFIED: ${{ inputs.verified }}
           RECOMMENDED: ${{ inputs.recommended }}
           TAGS: ${{ inputs.tags }}
           NOTE: ${{ inputs.note }}

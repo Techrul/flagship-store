@@ -2,7 +2,7 @@
 
 Store IDs and stuff for [Flagship](https://github.com/Techrul/flagship), a launcher for Scratch games.
 
-It lists **verified** games (tested in Flagship and known to work well) and **recommended** games, plus a tuned
+It lists the games in the Store (every one tested in Flagship) and which of them are **recommended**, plus a tuned
 **preset** for some of them. When you add a game from the Store, Flagship applies that preset automatically.
 Changes here reach Flagship within minutes. No app update needed.
 
@@ -18,7 +18,7 @@ Changes here reach Flagship within minutes. No app update needed.
 
 **Add or edit:** **Actions** tab → **Add to Store** → **Run workflow**, then either:
 - **paste the line** from Flagship's **Add to Store…** (it has everything: lists, tags, note, and the game's tuned settings), or
-- **fill in the fields:** project ID, **Verified** / **Recommended**, **tags**, a short **note**, and the preset
+- **fill in the fields:** project ID, **Recommended**, **tags**, a short **note**, and the preset
   (**profile**, **FPS**, **interpolation**, **controller support**).
 
 Every form takes the project ID **or the link** straight from your browser (scratch.mit.edu/projects/… or
@@ -26,7 +26,7 @@ turbowarp.org/…).
 
 **Editing** a game is the same form with its ID: anything left on *keep* (and empty tags/note) stays as it is, so only
 what you change changes. To remove a game's tags or note, type a single `-` in that box. An edited game keeps its place; only games new to the Store (or new to Recommended) go to the
-front. For a new game, *keep* means Verified yes and Recommended no.
+front. For a new game, *keep* means not Recommended.
 
 **Remove:** **Actions** → **Remove from Store** → **Run workflow** with the project ID. Its preset, tags and note go too.
 
@@ -43,7 +43,7 @@ else can add or request anything here.
 
 | File | What it is | Edited by |
 |---|---|---|
-| `curation.json` | The verified and recommended lists (newest first), presets, tags, notes and staff picks | The forms, or by hand |
+| `curation.json` | Every game in the Store (`verified`, the name is historical) and the recommended ones, newest first, with presets, tags, notes and staff picks | The forms, or by hand |
 | `store.json` | What Flagship downloads: the lists plus each game's title, author, thumbnail link, Scratch stats, tags, note and preset | Generated, don't edit |
 | `scripts/store.mjs` | Checks changes and builds `store.json` | |
 
