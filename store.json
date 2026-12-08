@@ -1,6 +1,7 @@
 {
   "version": 1,
   "verified": [
+    "726193930",
     "807078799",
     "555075895",
     "589378166",
@@ -10,6 +11,7 @@
     "536697778"
   ],
   "recommended": [
+    "726193930",
     "555075895",
     "807078799",
     "589378166",
@@ -31,7 +33,7 @@
       "stats": {
         "loves": 10039,
         "favorites": 9245,
-        "views": 89260
+        "views": 89267
       },
       "verified": true,
       "recommended": false,
@@ -50,7 +52,7 @@
       "stats": {
         "loves": 10287,
         "favorites": 9872,
-        "views": 123640
+        "views": 123647
       },
       "verified": true,
       "recommended": false,
@@ -71,7 +73,7 @@
       "stats": {
         "loves": 3796,
         "favorites": 3630,
-        "views": 72042
+        "views": 72050
       },
       "verified": true,
       "recommended": true,
@@ -90,9 +92,9 @@
       "author": "-PinPoint-",
       "thumbnail": "https://cdn2.scratch.mit.edu/get_image/project/555075895_480x360.png",
       "stats": {
-        "loves": 16640,
-        "favorites": 14727,
-        "views": 387984
+        "loves": 16642,
+        "favorites": 14729,
+        "views": 388147
       },
       "verified": true,
       "recommended": true,
@@ -129,14 +131,35 @@
         "profile": "enhanced"
       }
     },
+    "726193930": {
+      "title": "Color Swipe : Jungle! v1.1 - Mobile Friendly",
+      "author": "thom1sl",
+      "thumbnail": "https://cdn2.scratch.mit.edu/get_image/project/726193930_480x360.png",
+      "stats": {
+        "loves": 7845,
+        "favorites": 6893,
+        "views": 137874
+      },
+      "verified": true,
+      "recommended": true,
+      "tags": [
+        "2d",
+        "chill",
+        "cozy",
+        "satisifying"
+      ],
+      "preset": {
+        "profile": "enhanced"
+      }
+    },
     "807078799": {
       "title": "Ice Mage",
       "author": "-PinPoint-",
       "thumbnail": "https://cdn2.scratch.mit.edu/get_image/project/807078799_480x360.png",
       "stats": {
-        "loves": 8171,
-        "favorites": 7414,
-        "views": 83622
+        "loves": 8173,
+        "favorites": 7416,
+        "views": 83651
       },
       "verified": true,
       "recommended": true,
@@ -156,9 +179,9 @@
       "author": "-PinPoint-",
       "thumbnail": "https://cdn2.scratch.mit.edu/get_image/project/818748698_480x360.png",
       "stats": {
-        "loves": 11525,
-        "favorites": 10548,
-        "views": 236979
+        "loves": 11527,
+        "favorites": 10550,
+        "views": 237045
       },
       "verified": true,
       "recommended": true,

@@ -1,5 +1,6 @@
 {
   "verified": [
+    "726193930",
     "807078799",
     "555075895",
     "589378166",
@@ -9,6 +10,7 @@
     "536697778"
   ],
   "recommended": [
+    "726193930",
     "555075895",
     "807078799",
     "589378166",
@@ -29,6 +31,9 @@
       "profile": "enhanced"
     },
     "589378166": {
+      "profile": "enhanced"
+    },
+    "726193930": {
       "profile": "enhanced"
     },
     "807078799": {
@@ -78,6 +83,14 @@
         "combat"
       ],
       "note": "This one takes a while to load and has an asset loading bit built in the game at the start which you can finish quickly via turbo mode. This one can also get quite laggy."
+    },
+    "726193930": {
+      "tags": [
+        "2d",
+        "chill",
+        "cozy",
+        "satisifying"
+      ]
     },
     "807078799": {
       "tags": [
