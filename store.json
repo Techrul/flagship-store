@@ -1,6 +1,7 @@
 {
   "version": 1,
   "verified": [
+    "318927435",
     "726193930",
     "807078799",
     "555075895",
@@ -11,6 +12,7 @@
     "536697778"
   ],
   "recommended": [
+    "318927435",
     "726193930",
     "555075895",
     "807078799",
@@ -26,6 +28,30 @@
     }
   ],
   "games": {
+    "318927435": {
+      "title": "Super Scratch Bros Beta 4.0",
+      "author": "Hobson-TV",
+      "thumbnail": "https://cdn2.scratch.mit.edu/get_image/project/318927435_480x360.png",
+      "stats": {
+        "loves": 53241,
+        "favorites": 50403,
+        "views": 3417755
+      },
+      "verified": true,
+      "recommended": true,
+      "tags": [
+        "2d",
+        "fighter",
+        "local-multiplayer",
+        "combat"
+      ],
+      "preset": {
+        "profile": "enhanced",
+        "settings": {
+          "interpolation": false
+        }
+      }
+    },
     "398511130": {
       "title": "Innovation (a game)",
       "author": "GoldenEagleStudios",
