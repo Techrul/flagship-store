@@ -1,5 +1,6 @@
 {
   "verified": [
+    "389464290",
     "139025103",
     "813132302",
     "318927435",
@@ -34,6 +35,9 @@
       "settings": {
         "interpolation": false
       }
+    },
+    "389464290": {
+      "profile": "enhanced"
     },
     "398511130": {
       "profile": "enhanced"
@@ -80,6 +84,13 @@
         "fighter",
         "local-multiplayer",
         "combat"
+      ]
+    },
+    "389464290": {
+      "tags": [
+        "2d",
+        "rage-game",
+        "rage"
       ]
     },
     "398511130": {
