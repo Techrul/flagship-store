@@ -39,7 +39,7 @@
       "stats": {
         "loves": 67994,
         "favorites": 64337,
-        "views": 5107539
+        "views": 5107541
       },
       "verified": true,
       "recommended": true,
@@ -62,7 +62,7 @@
       "stats": {
         "loves": 53274,
         "favorites": 50431,
-        "views": 3421184
+        "views": 3421187
       },
       "verified": true,
       "recommended": true,
@@ -86,7 +86,7 @@
       "stats": {
         "loves": 262258,
         "favorites": 237355,
-        "views": 22925146
+        "views": 22925169
       },
       "verified": true,
       "recommended": false,
@@ -106,7 +106,7 @@
       "stats": {
         "loves": 10043,
         "favorites": 9249,
-        "views": 89418
+        "views": 89419
       },
       "verified": true,
       "recommended": false,
@@ -167,7 +167,7 @@
       "stats": {
         "loves": 16661,
         "favorites": 14746,
-        "views": 389090
+        "views": 389091
       },
       "verified": true,
       "recommended": true,
@@ -178,6 +178,7 @@
         "satisfying",
         "beautiful"
       ],
+      "note": "Interpolation makes the sliders bug out a little bit so you can turn it off if it really bugs you, I'd keep it on though since it feels great in gameplay.",
       "preset": {
         "profile": "enhanced"
       }
@@ -254,7 +255,7 @@
       "stats": {
         "loves": 7525,
         "favorites": 7121,
-        "views": 137956
+        "views": 137957
       },
       "verified": true,
       "recommended": false,
