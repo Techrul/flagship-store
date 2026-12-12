@@ -1,5 +1,6 @@
 {
   "verified": [
+    "704772410",
     "712527374",
     "10128407",
     "389464290",
@@ -63,6 +64,9 @@
       "settings": {
         "interpolation": false
       }
+    },
+    "704772410": {
+      "profile": "enhanced"
     },
     "712527374": {
       "profile": "enhanced",
@@ -159,6 +163,14 @@
         "combat"
       ],
       "note": "This one takes a while to load and has an asset loading bit built in the game at the start which you can finish quickly via turbo mode. This one can also get quite laggy."
+    },
+    "704772410": {
+      "tags": [
+        "2d",
+        "combat",
+        "roguelite"
+      ],
+      "note": "Not quite sure if it's turbowarp or the game but sometimes it feels like the game is glitched but there's invisible dialogue you have to read through??"
     },
     "712527374": {
       "tags": [
