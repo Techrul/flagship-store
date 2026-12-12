@@ -1,6 +1,7 @@
 {
   "version": 1,
   "verified": [
+    "10128407",
     "389464290",
     "139025103",
     "813132302",
@@ -15,6 +16,7 @@
     "536697778"
   ],
   "recommended": [
+    "10128407",
     "139025103",
     "318927435",
     "726193930",
@@ -32,6 +34,28 @@
     }
   ],
   "games": {
+    "10128407": {
+      "title": "Paper Minecraft v11.7 (Minecraft 2D)",
+      "author": "griffpatch",
+      "thumbnail": "https://cdn2.scratch.mit.edu/get_image/project/10128407_480x360.png",
+      "stats": {
+        "loves": 556390,
+        "favorites": 495316,
+        "views": 67331057
+      },
+      "verified": true,
+      "recommended": true,
+      "tags": [
+        "2d",
+        "pixel",
+        "pixel-art",
+        "sandbox"
+      ],
+      "note": "Interpolation makes it look smooth but a few things look a little weird",
+      "preset": {
+        "profile": "enhanced"
+      }
+    },
     "139025103": {
       "title": "Arena (v3.2)",
       "author": "theChAOTiC",
@@ -39,7 +63,7 @@
       "stats": {
         "loves": 67994,
         "favorites": 64337,
-        "views": 5107541
+        "views": 5107546
       },
       "verified": true,
       "recommended": true,
@@ -62,7 +86,7 @@
       "stats": {
         "loves": 53274,
         "favorites": 50431,
-        "views": 3421187
+        "views": 3421197
       },
       "verified": true,
       "recommended": true,
@@ -86,7 +110,7 @@
       "stats": {
         "loves": 262258,
         "favorites": 237355,
-        "views": 22925169
+        "views": 22925223
       },
       "verified": true,
       "recommended": false,
@@ -106,7 +130,7 @@
       "stats": {
         "loves": 10043,
         "favorites": 9249,
-        "views": 89419
+        "views": 89421
       },
       "verified": true,
       "recommended": false,
@@ -165,9 +189,9 @@
       "author": "-PinPoint-",
       "thumbnail": "https://cdn2.scratch.mit.edu/get_image/project/555075895_480x360.png",
       "stats": {
-        "loves": 16661,
-        "favorites": 14746,
-        "views": 389091
+        "loves": 16663,
+        "favorites": 14747,
+        "views": 389105
       },
       "verified": true,
       "recommended": true,
@@ -255,7 +279,7 @@
       "stats": {
         "loves": 7525,
         "favorites": 7121,
-        "views": 137957
+        "views": 137958
       },
       "verified": true,
       "recommended": false,
@@ -276,7 +300,7 @@
       "stats": {
         "loves": 11551,
         "favorites": 10575,
-        "views": 237546
+        "views": 237547
       },
       "verified": true,
       "recommended": true,

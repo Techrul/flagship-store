@@ -1,5 +1,6 @@
 {
   "verified": [
+    "10128407",
     "389464290",
     "139025103",
     "813132302",
@@ -14,6 +15,7 @@
     "536697778"
   ],
   "recommended": [
+    "10128407",
     "139025103",
     "318927435",
     "726193930",
@@ -24,6 +26,9 @@
     "536697778"
   ],
   "presets": {
+    "10128407": {
+      "profile": "enhanced"
+    },
     "139025103": {
       "profile": "enhanced",
       "settings": {
@@ -74,6 +79,15 @@
     }
   },
   "info": {
+    "10128407": {
+      "tags": [
+        "2d",
+        "pixel",
+        "pixel-art",
+        "sandbox"
+      ],
+      "note": "Interpolation makes it look smooth but a few things look a little weird"
+    },
     "139025103": {
       "tags": [
         "2d",
