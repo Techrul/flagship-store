@@ -191,3 +191,33 @@ test('a hand-edited game listed only as recommended is still in the Store', () =
   const c = readCuration(JSON.stringify({ verified: ['1'], recommended: ['2'] }));
   assert.deepEqual(c.verified, ['1', '2']);
 });
+
+test('touch: its own yes / no / keep, separate from tags; pasted lines; removed with the game; in store.json', async () => {
+  let c = emptyCuration();
+  let summary;
+  [c, summary] = applyChange(c, { id: '1', touch: 'yes', tags: 'platformer' });
+  assert.deepEqual(c.touch, ['1']);
+  assert.equal(summary, 'add 1 (touch, tags: platformer)');
+  assert.deepEqual(c.info['1'].tags, ['platformer']); // not mixed into the tags
+  [c] = applyChange(c, { id: '1', touch: 'keep', note: 'hi' });
+  assert.deepEqual(c.touch, ['1']);
+  [c] = applyChange(c, { id: '1', touch: 'no' });
+  assert.deepEqual(c.touch, []);
+  [c] = applyChange(c, { id: '2' }); // new game, keep: no
+  assert.deepEqual(c.touch, []);
+  // A line from Flagship's Add to Store…, with and without the touch field (older versions).
+  [c] = applyChange(c, { entry: JSON.stringify({ id: '2', touch: true }) });
+  assert.deepEqual(c.touch, ['2']);
+  [c] = applyChange(c, { entry: JSON.stringify({ id: '2' }) });
+  assert.deepEqual(c.touch, ['2']);
+  // Hand edits: games not in the Store are dropped. Removing a game removes it from touch.
+  const back = readCuration(JSON.stringify({ verified: ['2'], recommended: [], touch: ['2', '9', '2'] }));
+  assert.deepEqual(back.touch, ['2']);
+  assert.throws(() => readCuration(JSON.stringify({ verified: [], recommended: [], touch: 'yes' })), /must be a list/);
+  [c] = removeGame(c, '2');
+  assert.deepEqual(c.touch, []);
+  const ok = async () => ({ ok: true, status: 200, json: async () => ({ title: 'T', author: { username: 'a' }, stats: {} }) });
+  const { store } = await buildStore(back, null, ok);
+  assert.deepEqual(store.touch, ['2']);
+  assert.equal(store.games['2'].touch, true);
+});

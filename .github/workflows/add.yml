@@ -19,6 +19,11 @@ on:
         type: choice
         options: [keep, "yes", "no"]
         default: keep
+      touch:
+        description: "Works with touch (its own on-screen buttons, or tap controls). keep = as it is now (new games: no)"
+        type: choice
+        options: [keep, "yes", "no"]
+        default: keep
       tags:
         description: "Tags, comma-separated (e.g. platformer, controller). Empty keeps the current ones, - removes them"
         required: false
@@ -75,6 +80,7 @@ jobs:
           ENTRY: ${{ inputs.entry }}
           ID: ${{ inputs.id }}
           RECOMMENDED: ${{ inputs.recommended }}
+          TOUCH: ${{ inputs.touch }}
           TAGS: ${{ inputs.tags }}
           NOTE: ${{ inputs.note }}
           PROFILE: ${{ inputs.profile }}

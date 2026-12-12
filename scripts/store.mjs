@@ -101,7 +101,8 @@ export function validPreset(preset) {
 export const MAX_STAFF_PICKS = 20; // the current pick plus a history of past ones
 
 export function emptyCuration() {
-  return { verified: [], recommended: [], presets: {}, info: {}, staffPicks: [] };
+  // touch: games that play well on a touchscreen (their own on-screen buttons, or tap/click controls).
+  return { verified: [], recommended: [], touch: [], presets: {}, info: {}, staffPicks: [] };
 }
 
 /** Reads curation.json and checks every part of it (also catches mistakes from editing it by hand). */
@@ -124,6 +125,8 @@ export function readCuration(text) {
   // Every game in the Store is in `verified` (the all-games list); add any that were only listed as recommended.
   for (const id of out.recommended) if (!out.verified.includes(id)) out.verified.push(id);
   const listed = new Set([...out.verified, ...out.recommended]);
+  if (raw.touch !== undefined && !Array.isArray(raw.touch)) throw new Error('"touch" must be a list of IDs.');
+  out.touch = [...new Set((raw.touch ?? []).map(validId))].filter((id) => listed.has(id));
   const seen = new Set();
   for (const pick of Array.isArray(raw.staffPicks) ? raw.staffPicks : []) {
     const id = validId(pick?.id);
@@ -176,10 +179,10 @@ function choice(value, kind) {
  */
 export function applyChange(curation, input) {
   const next = {
-    verified: [...curation.verified], recommended: [...curation.recommended],
+    verified: [...curation.verified], recommended: [...curation.recommended], touch: [...(curation.touch ?? [])],
     presets: { ...curation.presets }, info: { ...curation.info }, staffPicks: [...(curation.staffPicks ?? [])],
   };
-  let id, verified, recommended, tags, note, preset;
+  let id, verified, recommended, touch, tags, note, preset;
 
   if (input.entry && input.entry.trim()) {
     let parsed;
@@ -192,6 +195,8 @@ export function applyChange(curation, input) {
     id = validId(parsed.id);
     verified = true; // every game in the Store is in this list (older Flagship lines may say false; ignored)
     recommended = parsed.recommended === true;
+    // Older Flagship lines don't have it: then it stays as it is.
+    touch = typeof parsed.touch === 'boolean' ? parsed.touch : (curation.touch ?? []).includes(id);
     tags = validTags(parsed.tags);
     note = validNote(parsed.note);
     preset = validPreset(parsed.preset);
@@ -202,6 +207,7 @@ export function applyChange(curation, input) {
     const isNew = !curation.verified.includes(id) && !curation.recommended.includes(id);
     verified = true;
     recommended = yesNo(input.recommended) ?? (isNew ? false : curation.recommended.includes(id));
+    touch = yesNo(input.touch) ?? (curation.touch ?? []).includes(id);
     const oldInfo = curation.info[id] ?? {};
     // Empty keeps what's there; a single "-" clears it.
     const field = (value) => (value === undefined ? '' : String(value).trim());
@@ -219,12 +225,13 @@ export function applyChange(curation, input) {
   const wasListed = curation.verified.includes(id) || curation.recommended.includes(id);
   next.verified = placeIn(next.verified, id, verified);
   next.recommended = placeIn(next.recommended, id, recommended);
+  next.touch = placeIn(next.touch, id, touch);
   if (preset) next.presets[id] = preset;
   else delete next.presets[id];
   if (tags.length || note) next.info[id] = { ...(tags.length ? { tags } : {}), ...(note ? { note } : {}) };
   else delete next.info[id];
 
-  const parts = [recommended && 'recommended', preset && 'preset', tags.length && `tags: ${tags.join(' ')}`].filter(Boolean);
+  const parts = [recommended && 'recommended', touch && 'touch', preset && 'preset', tags.length && `tags: ${tags.join(' ')}`].filter(Boolean);
   return [next, `${wasListed ? 'edit' : 'add'} ${id}${parts.length ? ` (${parts.join(', ')})` : ''}`];
 }
 
@@ -236,6 +243,7 @@ export function removeGame(curation, rawId) {
   const next = {
     verified: curation.verified.filter((x) => x !== id),
     recommended: curation.recommended.filter((x) => x !== id),
+    touch: (curation.touch ?? []).filter((x) => x !== id),
     presets: { ...curation.presets }, info: { ...curation.info },
     staffPicks: (curation.staffPicks ?? []).filter((p) => p.id !== id),
   };
@@ -310,6 +318,7 @@ export async function buildStore(curation, previous, fetchImpl = fetch) {
       ...info,
       verified: curation.verified.includes(id),
       recommended: curation.recommended.includes(id),
+      ...((curation.touch ?? []).includes(id) ? { touch: true } : {}),
       ...(extra.tags ? { tags: extra.tags } : {}),
       ...(extra.note ? { note: extra.note } : {}), // plain text: Flagship must show it as text, never as HTML
       ...(preset ? { preset } : {}),
@@ -317,7 +326,7 @@ export async function buildStore(curation, previous, fetchImpl = fetch) {
   }
   return {
     store: {
-      version: 1, verified: curation.verified, recommended: curation.recommended,
+      version: 1, verified: curation.verified, recommended: curation.recommended, touch: curation.touch ?? [],
       staffPicks: (curation.staffPicks ?? []).filter((p) => games[p.id]), // newest first: [0] is the current pick
       games,
     },
@@ -339,7 +348,7 @@ async function main() {
       : command === 'staff'
         ? staffPick(curation, process.env.ID, process.env.ACTION, process.env.MESSAGE, process.env.SIGNED)
         : applyChange(curation, {
-        entry: process.env.ENTRY, id: process.env.ID, recommended: process.env.RECOMMENDED,
+        entry: process.env.ENTRY, id: process.env.ID, recommended: process.env.RECOMMENDED, touch: process.env.TOUCH,
         tags: process.env.TAGS, note: process.env.NOTE, profile: process.env.PROFILE,
         framerate: process.env.FRAMERATE, interpolation: process.env.INTERPOLATION, controller: process.env.CONTROLLER,
       });

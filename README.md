@@ -25,7 +25,10 @@ Every form takes the project ID **or the link** straight from your browser (scra
 turbowarp.org/…).
 
 **Editing** a game is the same form with its ID: anything left on *keep* (and empty tags/note) stays as it is, so only
-what you change changes. To remove a game's tags or note, type a single `-` in that box. An edited game keeps its place; only games new to the Store (or new to Recommended) go to the
+what you change changes. To remove a game's tags or note, type a single `-` in that box.
+
+**Touch** is its own choice (not a tag): *yes* for games that play well on a touchscreen, because they have their
+own on-screen buttons or are played by tapping. Flagship shows a badge and a "Works with touch" filter for them. An edited game keeps its place; only games new to the Store (or new to Recommended) go to the
 front. For a new game, *keep* means not Recommended.
 
 **Remove:** **Actions** → **Remove from Store** → **Run workflow** with the project ID. Its preset, tags and note go too.
