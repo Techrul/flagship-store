@@ -32,6 +32,7 @@
     "536697778"
   ],
   "touch": [
+    "807078799",
     "818748698",
     "389464290",
     "813132302",
@@ -54,7 +55,7 @@
       "stats": {
         "loves": 556438,
         "favorites": 495359,
-        "views": 67333565
+        "views": 67333576
       },
       "verified": true,
       "recommended": true,
@@ -123,7 +124,7 @@
       "stats": {
         "loves": 262281,
         "favorites": 237375,
-        "views": 22926359
+        "views": 22926365
       },
       "verified": true,
       "recommended": false,
@@ -203,7 +204,7 @@
       "stats": {
         "loves": 16664,
         "favorites": 14748,
-        "views": 389161
+        "views": 389162
       },
       "verified": true,
       "recommended": true,
@@ -340,6 +341,7 @@
       },
       "verified": true,
       "recommended": true,
+      "touch": true,
       "tags": [
         "2d",
         "cozy",
