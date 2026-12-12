@@ -1,5 +1,6 @@
 {
   "verified": [
+    "712527374",
     "10128407",
     "389464290",
     "139025103",
@@ -15,6 +16,7 @@
     "536697778"
   ],
   "recommended": [
+    "712527374",
     "10128407",
     "139025103",
     "318927435",
@@ -60,6 +62,13 @@
       "profile": "enhanced",
       "settings": {
         "interpolation": false
+      }
+    },
+    "712527374": {
+      "profile": "enhanced",
+      "settings": {
+        "interpolation": false,
+        "removeFencing": false
       }
     },
     "726193930": {
@@ -150,6 +159,12 @@
         "combat"
       ],
       "note": "This one takes a while to load and has an asset loading bit built in the game at the start which you can finish quickly via turbo mode. This one can also get quite laggy."
+    },
+    "712527374": {
+      "tags": [
+        "2d",
+        "roguelite"
+      ]
     },
     "726193930": {
       "tags": [
