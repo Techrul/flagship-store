@@ -1,6 +1,7 @@
 {
   "version": 1,
   "verified": [
+    "557198514",
     "704772410",
     "712527374",
     "10128407",
@@ -18,6 +19,7 @@
     "536697778"
   ],
   "recommended": [
+    "557198514",
     "712527374",
     "10128407",
     "139025103",
@@ -45,7 +47,7 @@
       "stats": {
         "loves": 556433,
         "favorites": 495354,
-        "views": 67333427
+        "views": 67333436
       },
       "verified": true,
       "recommended": true,
@@ -204,6 +206,26 @@
         "beautiful"
       ],
       "note": "Interpolation makes the sliders bug out a little bit so you can turn it off if it really bugs you, I'd keep it on though since it feels great in gameplay.",
+      "preset": {
+        "profile": "enhanced"
+      }
+    },
+    "557198514": {
+      "title": "Tap Titans",
+      "author": "legobuzz12",
+      "thumbnail": "https://cdn2.scratch.mit.edu/get_image/project/557198514_480x360.png",
+      "stats": {
+        "loves": 4847,
+        "favorites": 4627,
+        "views": 180671
+      },
+      "verified": true,
+      "recommended": true,
+      "tags": [
+        "2d",
+        "chill",
+        "satisfying"
+      ],
       "preset": {
         "profile": "enhanced"
       }

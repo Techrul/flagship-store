@@ -1,5 +1,6 @@
 {
   "verified": [
+    "557198514",
     "704772410",
     "712527374",
     "10128407",
@@ -17,6 +18,7 @@
     "536697778"
   ],
   "recommended": [
+    "557198514",
     "712527374",
     "10128407",
     "139025103",
@@ -28,6 +30,7 @@
     "818748698",
     "536697778"
   ],
+  "touch": [],
   "presets": {
     "10128407": {
       "profile": "enhanced"
@@ -57,6 +60,9 @@
       "profile": "enhanced"
     },
     "555075895": {
+      "profile": "enhanced"
+    },
+    "557198514": {
       "profile": "enhanced"
     },
     "589378166": {
@@ -151,6 +157,13 @@
         "beautiful"
       ],
       "note": "Interpolation makes the sliders bug out a little bit so you can turn it off if it really bugs you, I'd keep it on though since it feels great in gameplay."
+    },
+    "557198514": {
+      "tags": [
+        "2d",
+        "chill",
+        "satisfying"
+      ]
     },
     "589378166": {
       "tags": [
