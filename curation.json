@@ -31,6 +31,7 @@
     "536697778"
   ],
   "touch": [
+    "389464290",
     "813132302",
     "557198514",
     "726193930",
@@ -132,7 +133,8 @@
         "2d",
         "rage-game",
         "rage"
-      ]
+      ],
+      "note": "Touch should work but might be a little scuffed"
     },
     "398511130": {
       "tags": [
