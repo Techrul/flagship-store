@@ -52,7 +52,10 @@
       "profile": "enhanced"
     },
     "589378166": {
-      "profile": "enhanced"
+      "profile": "enhanced",
+      "settings": {
+        "interpolation": false
+      }
     },
     "726193930": {
       "profile": "enhanced"

@@ -37,9 +37,9 @@
       "author": "theChAOTiC",
       "thumbnail": "https://cdn2.scratch.mit.edu/get_image/project/139025103_480x360.png",
       "stats": {
-        "loves": 67993,
+        "loves": 67994,
         "favorites": 64337,
-        "views": 5107316
+        "views": 5107539
       },
       "verified": true,
       "recommended": true,
@@ -60,9 +60,9 @@
       "author": "Hobson-TV",
       "thumbnail": "https://cdn2.scratch.mit.edu/get_image/project/318927435_480x360.png",
       "stats": {
-        "loves": 53273,
-        "favorites": 50430,
-        "views": 3421005
+        "loves": 53274,
+        "favorites": 50431,
+        "views": 3421184
       },
       "verified": true,
       "recommended": true,
@@ -84,9 +84,9 @@
       "author": "griffpatch",
       "thumbnail": "https://cdn2.scratch.mit.edu/get_image/project/389464290_480x360.png",
       "stats": {
-        "loves": 262245,
-        "favorites": 237341,
-        "views": 22924124
+        "loves": 262258,
+        "favorites": 237355,
+        "views": 22925146
       },
       "verified": true,
       "recommended": false,
@@ -106,7 +106,7 @@
       "stats": {
         "loves": 10043,
         "favorites": 9249,
-        "views": 89392
+        "views": 89418
       },
       "verified": true,
       "recommended": false,
@@ -124,8 +124,8 @@
       "thumbnail": "https://cdn2.scratch.mit.edu/get_image/project/399510205_480x360.png",
       "stats": {
         "loves": 10297,
-        "favorites": 9880,
-        "views": 123721
+        "favorites": 9881,
+        "views": 123729
       },
       "verified": true,
       "recommended": false,
@@ -146,7 +146,7 @@
       "stats": {
         "loves": 3798,
         "favorites": 3632,
-        "views": 72108
+        "views": 72111
       },
       "verified": true,
       "recommended": true,
@@ -165,9 +165,9 @@
       "author": "-PinPoint-",
       "thumbnail": "https://cdn2.scratch.mit.edu/get_image/project/555075895_480x360.png",
       "stats": {
-        "loves": 16659,
-        "favorites": 14744,
-        "views": 389051
+        "loves": 16661,
+        "favorites": 14746,
+        "views": 389090
       },
       "verified": true,
       "recommended": true,
@@ -201,7 +201,10 @@
       ],
       "note": "This one takes a while to load and has an asset loading bit built in the game at the start which you can finish quickly via turbo mode. This one can also get quite laggy.",
       "preset": {
-        "profile": "enhanced"
+        "profile": "enhanced",
+        "settings": {
+          "interpolation": false
+        }
       }
     },
     "726193930": {
@@ -211,7 +214,7 @@
       "stats": {
         "loves": 7845,
         "favorites": 6893,
-        "views": 137911
+        "views": 137912
       },
       "verified": true,
       "recommended": true,
@@ -229,7 +232,7 @@
       "stats": {
         "loves": 8186,
         "favorites": 7427,
-        "views": 83782
+        "views": 83785
       },
       "verified": true,
       "recommended": true,
@@ -249,9 +252,9 @@
       "author": "JloAu",
       "thumbnail": "https://cdn2.scratch.mit.edu/get_image/project/813132302_480x360.png",
       "stats": {
-        "loves": 7524,
-        "favorites": 7120,
-        "views": 137907
+        "loves": 7525,
+        "favorites": 7121,
+        "views": 137956
       },
       "verified": true,
       "recommended": false,
@@ -272,7 +275,7 @@
       "stats": {
         "loves": 11551,
         "favorites": 10575,
-        "views": 237537
+        "views": 237546
       },
       "verified": true,
       "recommended": true,
