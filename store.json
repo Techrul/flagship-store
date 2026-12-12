@@ -32,6 +32,7 @@
     "536697778"
   ],
   "touch": [
+    "818748698",
     "389464290",
     "813132302",
     "557198514",
@@ -75,7 +76,7 @@
       "stats": {
         "loves": 68002,
         "favorites": 64345,
-        "views": 5107725
+        "views": 5107727
       },
       "verified": true,
       "recommended": true,
@@ -383,6 +384,7 @@
       },
       "verified": true,
       "recommended": true,
+      "touch": true,
       "tags": [
         "cozy",
         "chill",
