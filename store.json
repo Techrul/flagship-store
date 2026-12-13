@@ -56,9 +56,9 @@
       "author": "griffpatch",
       "thumbnail": "https://cdn2.scratch.mit.edu/get_image/project/10128407_480x360.png",
       "stats": {
-        "loves": 556462,
-        "favorites": 495383,
-        "views": 67334758
+        "loves": 556463,
+        "favorites": 495384,
+        "views": 67334805
       },
       "verified": true,
       "recommended": true,
@@ -80,7 +80,7 @@
       "stats": {
         "loves": 68003,
         "favorites": 64346,
-        "views": 5107842
+        "views": 5107845
       },
       "verified": true,
       "recommended": true,
@@ -103,7 +103,7 @@
       "stats": {
         "loves": 53279,
         "favorites": 50437,
-        "views": 3421452
+        "views": 3421457
       },
       "verified": true,
       "recommended": true,
@@ -127,7 +127,7 @@
       "stats": {
         "loves": 262298,
         "favorites": 237388,
-        "views": 22927017
+        "views": 22927043
       },
       "verified": true,
       "recommended": false,
@@ -207,7 +207,7 @@
       "stats": {
         "loves": 16663,
         "favorites": 14747,
-        "views": 389190
+        "views": 389191
       },
       "verified": true,
       "recommended": true,
@@ -252,14 +252,12 @@
       "stats": {
         "loves": 7683,
         "favorites": 7419,
-        "views": 403686
+        "views": 403688
       },
       "verified": true,
       "recommended": true,
       "tags": [
-        "2d",
-        "story",
-        "platformer"
+        "story"
       ],
       "preset": {
         "profile": "enhanced",
@@ -364,7 +362,7 @@
       "stats": {
         "loves": 8186,
         "favorites": 7427,
-        "views": 83803
+        "views": 83804
       },
       "verified": true,
       "recommended": true,
@@ -387,7 +385,7 @@
       "stats": {
         "loves": 7527,
         "favorites": 7123,
-        "views": 138042
+        "views": 138046
       },
       "verified": true,
       "recommended": false,
