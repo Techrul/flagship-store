@@ -1,6 +1,7 @@
 {
   "version": 1,
   "verified": [
+    "319586583",
     "573520525",
     "557198514",
     "704772410",
@@ -20,6 +21,7 @@
     "536697778"
   ],
   "recommended": [
+    "319586583",
     "573520525",
     "557198514",
     "712527374",
@@ -56,9 +58,9 @@
       "author": "griffpatch",
       "thumbnail": "https://cdn2.scratch.mit.edu/get_image/project/10128407_480x360.png",
       "stats": {
-        "loves": 556508,
-        "favorites": 495428,
-        "views": 67336656
+        "loves": 556511,
+        "favorites": 495430,
+        "views": 67336834
       },
       "verified": true,
       "recommended": true,
@@ -80,7 +82,7 @@
       "stats": {
         "loves": 68012,
         "favorites": 64353,
-        "views": 5107971
+        "views": 5107988
       },
       "verified": true,
       "recommended": true,
@@ -103,7 +105,7 @@
       "stats": {
         "loves": 53281,
         "favorites": 50439,
-        "views": 3421571
+        "views": 3421582
       },
       "verified": true,
       "recommended": true,
@@ -120,14 +122,35 @@
         }
       }
     },
+    "319586583": {
+      "title": "Scratch Brawl",
+      "author": "KillerByte",
+      "thumbnail": "https://cdn2.scratch.mit.edu/get_image/project/319586583_480x360.png",
+      "stats": {
+        "loves": 17625,
+        "favorites": 16590,
+        "views": 755156
+      },
+      "verified": true,
+      "recommended": true,
+      "tags": [
+        "2d",
+        "combat",
+        "local-multiplayer"
+      ],
+      "note": "Sometimes the text is slightly cropped off screen, not sure if I can fix that",
+      "preset": {
+        "profile": "enhanced"
+      }
+    },
     "389464290": {
       "title": "Getting Over It v1.4",
       "author": "griffpatch",
       "thumbnail": "https://cdn2.scratch.mit.edu/get_image/project/389464290_480x360.png",
       "stats": {
-        "loves": 262309,
-        "favorites": 237398,
-        "views": 22927966
+        "loves": 262312,
+        "favorites": 237401,
+        "views": 22928070
       },
       "verified": true,
       "recommended": false,
@@ -168,7 +191,7 @@
       "stats": {
         "loves": 10298,
         "favorites": 9882,
-        "views": 123753
+        "views": 123754
       },
       "verified": true,
       "recommended": false,
@@ -207,7 +230,7 @@
       "stats": {
         "loves": 16664,
         "favorites": 14748,
-        "views": 389220
+        "views": 389223
       },
       "verified": true,
       "recommended": true,
@@ -320,7 +343,7 @@
       "stats": {
         "loves": 429,
         "favorites": 424,
-        "views": 11599
+        "views": 11600
       },
       "verified": true,
       "recommended": true,
@@ -362,7 +385,7 @@
       "stats": {
         "loves": 8188,
         "favorites": 7429,
-        "views": 83812
+        "views": 83813
       },
       "verified": true,
       "recommended": true,
@@ -385,7 +408,7 @@
       "stats": {
         "loves": 7527,
         "favorites": 7123,
-        "views": 138090
+        "views": 138096
       },
       "verified": true,
       "recommended": false,
@@ -405,9 +428,9 @@
       "author": "-PinPoint-",
       "thumbnail": "https://cdn2.scratch.mit.edu/get_image/project/818748698_480x360.png",
       "stats": {
-        "loves": 11556,
+        "loves": 11557,
         "favorites": 10578,
-        "views": 237596
+        "views": 237598
       },
       "verified": true,
       "recommended": true,

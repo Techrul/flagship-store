@@ -1,5 +1,6 @@
 {
   "verified": [
+    "319586583",
     "573520525",
     "557198514",
     "704772410",
@@ -19,6 +20,7 @@
     "536697778"
   ],
   "recommended": [
+    "319586583",
     "573520525",
     "557198514",
     "712527374",
@@ -57,6 +59,9 @@
       "settings": {
         "interpolation": false
       }
+    },
+    "319586583": {
+      "profile": "enhanced"
     },
     "389464290": {
       "profile": "enhanced"
@@ -138,6 +143,14 @@
         "local-multiplayer",
         "combat"
       ]
+    },
+    "319586583": {
+      "tags": [
+        "2d",
+        "combat",
+        "local-multiplayer"
+      ],
+      "note": "Sometimes the text is slightly cropped off screen, not sure if I can fix that"
     },
     "389464290": {
       "tags": [
