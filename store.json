@@ -1,6 +1,7 @@
 {
   "version": 1,
   "verified": [
+    "573520525",
     "557198514",
     "704772410",
     "712527374",
@@ -19,6 +20,7 @@
     "536697778"
   ],
   "recommended": [
+    "573520525",
     "557198514",
     "712527374",
     "10128407",
@@ -54,9 +56,9 @@
       "author": "griffpatch",
       "thumbnail": "https://cdn2.scratch.mit.edu/get_image/project/10128407_480x360.png",
       "stats": {
-        "loves": 556438,
-        "favorites": 495359,
-        "views": 67333611
+        "loves": 556462,
+        "favorites": 495383,
+        "views": 67334758
       },
       "verified": true,
       "recommended": true,
@@ -76,9 +78,9 @@
       "author": "theChAOTiC",
       "thumbnail": "https://cdn2.scratch.mit.edu/get_image/project/139025103_480x360.png",
       "stats": {
-        "loves": 68002,
-        "favorites": 64345,
-        "views": 5107731
+        "loves": 68003,
+        "favorites": 64346,
+        "views": 5107842
       },
       "verified": true,
       "recommended": true,
@@ -99,9 +101,9 @@
       "author": "Hobson-TV",
       "thumbnail": "https://cdn2.scratch.mit.edu/get_image/project/318927435_480x360.png",
       "stats": {
-        "loves": 53276,
-        "favorites": 50433,
-        "views": 3421361
+        "loves": 53279,
+        "favorites": 50437,
+        "views": 3421452
       },
       "verified": true,
       "recommended": true,
@@ -123,9 +125,9 @@
       "author": "griffpatch",
       "thumbnail": "https://cdn2.scratch.mit.edu/get_image/project/389464290_480x360.png",
       "stats": {
-        "loves": 262281,
-        "favorites": 237375,
-        "views": 22926377
+        "loves": 262298,
+        "favorites": 237388,
+        "views": 22927017
       },
       "verified": true,
       "recommended": false,
@@ -145,9 +147,9 @@
       "author": "GoldenEagleStudios",
       "thumbnail": "https://cdn2.scratch.mit.edu/get_image/project/398511130_480x360.png",
       "stats": {
-        "loves": 10046,
-        "favorites": 9252,
-        "views": 89479
+        "loves": 10047,
+        "favorites": 9253,
+        "views": 89488
       },
       "verified": true,
       "recommended": false,
@@ -166,7 +168,7 @@
       "stats": {
         "loves": 10297,
         "favorites": 9881,
-        "views": 123735
+        "views": 123745
       },
       "verified": true,
       "recommended": false,
@@ -187,7 +189,7 @@
       "stats": {
         "loves": 3798,
         "favorites": 3632,
-        "views": 72114
+        "views": 72115
       },
       "verified": true,
       "recommended": true,
@@ -203,9 +205,9 @@
       "author": "-PinPoint-",
       "thumbnail": "https://cdn2.scratch.mit.edu/get_image/project/555075895_480x360.png",
       "stats": {
-        "loves": 16664,
-        "favorites": 14748,
-        "views": 389162
+        "loves": 16663,
+        "favorites": 14747,
+        "views": 389190
       },
       "verified": true,
       "recommended": true,
@@ -229,7 +231,7 @@
       "stats": {
         "loves": 4847,
         "favorites": 4627,
-        "views": 180671
+        "views": 180677
       },
       "verified": true,
       "recommended": true,
@@ -241,6 +243,29 @@
       ],
       "preset": {
         "profile": "enhanced"
+      }
+    },
+    "573520525": {
+      "title": "Arch's Journey / 弓つかいアーチの旅",
+      "author": "Poteto143",
+      "thumbnail": "https://cdn2.scratch.mit.edu/get_image/project/573520525_480x360.png",
+      "stats": {
+        "loves": 7683,
+        "favorites": 7419,
+        "views": 403686
+      },
+      "verified": true,
+      "recommended": true,
+      "tags": [
+        "2d",
+        "story",
+        "platformer"
+      ],
+      "preset": {
+        "profile": "enhanced",
+        "settings": {
+          "removeFencing": false
+        }
       }
     },
     "589378166": {
@@ -295,9 +320,9 @@
       "author": "Quinco-_-",
       "thumbnail": "https://cdn2.scratch.mit.edu/get_image/project/712527374_480x360.png",
       "stats": {
-        "loves": 428,
-        "favorites": 423,
-        "views": 11590
+        "loves": 429,
+        "favorites": 424,
+        "views": 11595
       },
       "verified": true,
       "recommended": true,
@@ -320,7 +345,7 @@
       "stats": {
         "loves": 7845,
         "favorites": 6893,
-        "views": 137915
+        "views": 137917
       },
       "verified": true,
       "recommended": true,
@@ -339,7 +364,7 @@
       "stats": {
         "loves": 8186,
         "favorites": 7427,
-        "views": 83795
+        "views": 83803
       },
       "verified": true,
       "recommended": true,
@@ -360,9 +385,9 @@
       "author": "JloAu",
       "thumbnail": "https://cdn2.scratch.mit.edu/get_image/project/813132302_480x360.png",
       "stats": {
-        "loves": 7525,
-        "favorites": 7121,
-        "views": 138001
+        "loves": 7527,
+        "favorites": 7123,
+        "views": 138042
       },
       "verified": true,
       "recommended": false,
@@ -382,9 +407,9 @@
       "author": "-PinPoint-",
       "thumbnail": "https://cdn2.scratch.mit.edu/get_image/project/818748698_480x360.png",
       "stats": {
-        "loves": 11555,
-        "favorites": 10577,
-        "views": 237564
+        "loves": 11556,
+        "favorites": 10578,
+        "views": 237585
       },
       "verified": true,
       "recommended": true,
