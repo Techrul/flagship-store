@@ -39,6 +39,7 @@
     "536697778"
   ],
   "touch": [
+    "508762725",
     "555075895",
     "807078799",
     "818748698",
@@ -219,6 +220,7 @@
       },
       "verified": true,
       "recommended": false,
+      "touch": true,
       "tags": [
         "2d",
         "progression",
