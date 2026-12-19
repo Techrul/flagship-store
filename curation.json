@@ -1,5 +1,6 @@
 {
   "verified": [
+    "508762725",
     "558782668",
     "319586583",
     "573520525",
@@ -73,6 +74,12 @@
     },
     "399510205": {
       "profile": "enhanced"
+    },
+    "508762725": {
+      "profile": "enhanced",
+      "settings": {
+        "removeFencing": false
+      }
     },
     "536697778": {
       "profile": "enhanced"
@@ -177,6 +184,13 @@
         "fighter",
         "local-multiplayer",
         "combat"
+      ]
+    },
+    "508762725": {
+      "tags": [
+        "2d",
+        "progression",
+        "chill"
       ]
     },
     "536697778": {

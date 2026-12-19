@@ -1,6 +1,7 @@
 {
   "version": 1,
   "verified": [
+    "508762725",
     "558782668",
     "319586583",
     "573520525",
@@ -62,7 +63,7 @@
       "stats": {
         "loves": 557114,
         "favorites": 495970,
-        "views": 67389157
+        "views": 67389230
       },
       "verified": true,
       "recommended": true,
@@ -82,9 +83,9 @@
       "author": "theChAOTiC",
       "thumbnail": "https://cdn2.scratch.mit.edu/get_image/project/139025103_480x360.png",
       "stats": {
-        "loves": 68112,
-        "favorites": 64449,
-        "views": 5113308
+        "loves": 68113,
+        "favorites": 64450,
+        "views": 5113312
       },
       "verified": true,
       "recommended": true,
@@ -107,7 +108,7 @@
       "stats": {
         "loves": 53346,
         "favorites": 50501,
-        "views": 3426328
+        "views": 3426329
       },
       "verified": true,
       "recommended": true,
@@ -131,7 +132,7 @@
       "stats": {
         "loves": 17643,
         "favorites": 16606,
-        "views": 756225
+        "views": 756226
       },
       "verified": true,
       "recommended": true,
@@ -152,7 +153,7 @@
       "stats": {
         "loves": 262701,
         "favorites": 237734,
-        "views": 22971885
+        "views": 22971925
       },
       "verified": true,
       "recommended": false,
@@ -174,7 +175,7 @@
       "stats": {
         "loves": 10049,
         "favorites": 9255,
-        "views": 89612
+        "views": 89613
       },
       "verified": true,
       "recommended": false,
@@ -207,6 +208,29 @@
         "profile": "enhanced"
       }
     },
+    "508762725": {
+      "title": "Fantastic Fishing",
+      "author": "ComplicatedCodes",
+      "thumbnail": "https://cdn2.scratch.mit.edu/get_image/project/508762725_480x360.png",
+      "stats": {
+        "loves": 6142,
+        "favorites": 5610,
+        "views": 142601
+      },
+      "verified": true,
+      "recommended": false,
+      "tags": [
+        "2d",
+        "progression",
+        "chill"
+      ],
+      "preset": {
+        "profile": "enhanced",
+        "settings": {
+          "removeFencing": false
+        }
+      }
+    },
     "536697778": {
       "title": "Kiki's Micro Dungeon - Full Game",
       "author": "Henry_da_Cat",
@@ -232,7 +256,7 @@
       "stats": {
         "loves": 16842,
         "favorites": 14896,
-        "views": 394385
+        "views": 394387
       },
       "verified": true,
       "recommended": true,
@@ -277,7 +301,7 @@
       "stats": {
         "loves": 22088,
         "favorites": 21315,
-        "views": 1028920
+        "views": 1028921
       },
       "verified": true,
       "recommended": true,
@@ -297,7 +321,7 @@
       "stats": {
         "loves": 7688,
         "favorites": 7424,
-        "views": 404116
+        "views": 404117
       },
       "verified": true,
       "recommended": true,
@@ -430,7 +454,7 @@
       "stats": {
         "loves": 7586,
         "favorites": 7169,
-        "views": 139615
+        "views": 139617
       },
       "verified": true,
       "recommended": false,
