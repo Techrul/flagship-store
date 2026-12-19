@@ -1,5 +1,6 @@
 {
   "verified": [
+    "558782668",
     "319586583",
     "573520525",
     "557198514",
@@ -20,6 +21,7 @@
     "536697778"
   ],
   "recommended": [
+    "558782668",
     "319586583",
     "573520525",
     "557198514",
@@ -79,6 +81,9 @@
       "profile": "enhanced"
     },
     "557198514": {
+      "profile": "enhanced"
+    },
+    "558782668": {
       "profile": "enhanced"
     },
     "573520525": {
@@ -195,6 +200,13 @@
         "chill",
         "satisfying"
       ]
+    },
+    "558782668": {
+      "tags": [
+        "2d",
+        "local-multiplayer"
+      ],
+      "note": "Interpolation makes the menus behave a little weirdly."
     },
     "573520525": {
       "tags": [
