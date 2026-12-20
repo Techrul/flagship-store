@@ -83,6 +83,8 @@ test('rejects anything that isn\'t a clean ID, tag, note or real setting', () =>
   assert.deepEqual(validPreset({ settings: { framerate: 99999 } }), { settings: { framerate: 4096 } });
   assert.throws(() => validTags('<script>'), /isn't a valid tag/);
   assert.throws(() => validTags('a,b,c,d,e,f,g,h,i'), /At most 8/);
+  assert.deepEqual(validTags('2.5D, platformer'), ['2.5d', 'platformer']); // dots are fine inside a tag
+  for (const bad of ['.5d', '2.', '2..5d']) assert.throws(() => validTags(bad), /isn't a valid tag/, bad);
   assert.equal(validNote('  hi\u0000there \n'), 'hi there');
   assert.throws(() => validNote('x'.repeat(201)), /under 200/);
 });

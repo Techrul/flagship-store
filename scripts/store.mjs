@@ -21,16 +21,17 @@ export const SETTINGS = {
 export const PROFILES = ['enhanced', 'vanilla'];
 
 const ID = /^\d{1,12}$/;
-const TAG = /^[a-z0-9][a-z0-9-]{0,23}$/;
+// Same rule as Flagship's STORE_TAG: letters, numbers, dashes and dots (like 2.5d); no dot at the ends or doubled.
+const TAG = /^(?!.*\.\.)[a-z0-9][a-z0-9.-]{0,23}(?<!\.)$/;
 export const MAX_TAGS = 8;
 export const MAX_NOTE = 200;
 
-/** "Platformer, controller" → ['platformer', 'controller']. Lowercase words and dashes only. */
+/** "Platformer, 2.5D" → ['platformer', '2.5d']. Lowercase words, dashes and dots. */
 export function validTags(value) {
   if (value === undefined || value === null || value === '') return [];
   const list = Array.isArray(value) ? value : String(value).split(',');
   const tags = [...new Set(list.map((t) => String(t).trim().toLowerCase().replace(/\s+/g, '-')).filter(Boolean))];
-  for (const tag of tags) if (!TAG.test(tag)) throw new Error(`"${tag.slice(0, 30)}" isn't a valid tag (letters, numbers and dashes, up to 24).`);
+  for (const tag of tags) if (!TAG.test(tag)) throw new Error(`"${tag.slice(0, 30)}" isn't a valid tag (letters, numbers, dashes and dots like 2.5d, up to 24).`);
   if (tags.length > MAX_TAGS) throw new Error(`At most ${MAX_TAGS} tags.`);
   return tags;
 }

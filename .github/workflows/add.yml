@@ -25,7 +25,7 @@ on:
         options: [keep, "yes", "no"]
         default: keep
       tags:
-        description: "Tags, comma-separated (e.g. platformer, controller). Empty keeps the current ones, - removes them"
+        description: "Tags, comma-separated (e.g. platformer, 2.5d). Empty keeps the current ones, - removes them"
         required: false
         type: string
       note:
