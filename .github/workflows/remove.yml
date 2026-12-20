@@ -14,9 +14,6 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: store # one change at a time
-
 jobs:
   remove:
     if: github.actor == github.repository_owner
@@ -32,22 +29,7 @@ jobs:
 
       # The form's values only ever arrive as environment variables, read by the script. They never
       # become part of a shell command, so nothing typed into the form can run as code.
-      - name: Remove the game
-        id: change
+      - name: Remove the game and save
         env:
           ID: ${{ inputs.id }}
-        run: node scripts/store.mjs remove
-
-      - name: Rebuild store.json
-        run: node scripts/store.mjs build
-
-      - name: Save
-        env:
-          SUMMARY: ${{ steps.change.outputs.summary }}
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add curation.json store.json
-          git diff --cached --quiet && { echo "Nothing changed."; exit 0; }
-          git commit -m "Store: $SUMMARY"
-          git push
+        run: bash scripts/save.sh remove

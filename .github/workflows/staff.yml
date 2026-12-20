@@ -28,9 +28,6 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: store # one change at a time
-
 jobs:
   staff:
     if: github.actor == github.repository_owner
@@ -46,25 +43,10 @@ jobs:
 
       # The form's values only ever arrive as environment variables, read by the script. They never
       # become part of a shell command, so nothing typed into the form can run as code.
-      - name: Set the staff pick
-        id: change
+      - name: Set the staff pick and save
         env:
           ID: ${{ inputs.id }}
           MESSAGE: ${{ inputs.message }}
           SIGNED: ${{ inputs.signed }}
           ACTION: ${{ inputs.action }}
-        run: node scripts/store.mjs staff
-
-      - name: Rebuild store.json
-        run: node scripts/store.mjs build
-
-      - name: Save
-        env:
-          SUMMARY: ${{ steps.change.outputs.summary }}
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add curation.json store.json
-          git diff --cached --quiet && { echo "Nothing changed."; exit 0; }
-          git commit -m "Store: $SUMMARY"
-          git push
+        run: bash scripts/save.sh staff
