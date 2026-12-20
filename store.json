@@ -62,9 +62,9 @@
       "author": "griffpatch",
       "thumbnail": "https://cdn2.scratch.mit.edu/get_image/project/10128407_480x360.png",
       "stats": {
-        "loves": 557153,
-        "favorites": 496007,
-        "views": 67391844
+        "loves": 557154,
+        "favorites": 496008,
+        "views": 67391958
       },
       "verified": true,
       "recommended": true,
@@ -86,7 +86,7 @@
       "stats": {
         "loves": 68121,
         "favorites": 64458,
-        "views": 5113535
+        "views": 5113547
       },
       "verified": true,
       "recommended": true,
@@ -109,7 +109,7 @@
       "stats": {
         "loves": 53350,
         "favorites": 50506,
-        "views": 3426552
+        "views": 3426557
       },
       "verified": true,
       "recommended": true,
@@ -133,7 +133,7 @@
       "stats": {
         "loves": 17644,
         "favorites": 16607,
-        "views": 756280
+        "views": 756281
       },
       "verified": true,
       "recommended": true,
@@ -152,9 +152,9 @@
       "author": "griffpatch",
       "thumbnail": "https://cdn2.scratch.mit.edu/get_image/project/389464290_480x360.png",
       "stats": {
-        "loves": 262725,
-        "favorites": 237754,
-        "views": 22973298
+        "loves": 262726,
+        "favorites": 237755,
+        "views": 22973341
       },
       "verified": true,
       "recommended": false,
@@ -174,9 +174,9 @@
       "author": "GoldenEagleStudios",
       "thumbnail": "https://cdn2.scratch.mit.edu/get_image/project/398511130_480x360.png",
       "stats": {
-        "loves": 10051,
-        "favorites": 9257,
-        "views": 89644
+        "loves": 10052,
+        "favorites": 9258,
+        "views": 89645
       },
       "verified": true,
       "recommended": false,
@@ -258,7 +258,7 @@
       "stats": {
         "loves": 16847,
         "favorites": 14900,
-        "views": 394470
+        "views": 394476
       },
       "verified": true,
       "recommended": true,
@@ -289,7 +289,8 @@
       "touch": true,
       "tags": [
         "2d",
-        "clicker"
+        "clicker",
+        "chill"
       ],
       "preset": {
         "profile": "enhanced"
@@ -437,7 +438,7 @@
       "stats": {
         "loves": 8216,
         "favorites": 7455,
-        "views": 84115
+        "views": 84118
       },
       "verified": true,
       "recommended": true,
@@ -460,7 +461,7 @@
       "stats": {
         "loves": 7588,
         "favorites": 7171,
-        "views": 139678
+        "views": 139680
       },
       "verified": true,
       "recommended": false,
@@ -480,9 +481,9 @@
       "author": "-PinPoint-",
       "thumbnail": "https://cdn2.scratch.mit.edu/get_image/project/818748698_480x360.png",
       "stats": {
-        "loves": 11621,
-        "favorites": 10637,
-        "views": 238593
+        "loves": 11622,
+        "favorites": 10638,
+        "views": 238596
       },
       "verified": true,
       "recommended": true,
